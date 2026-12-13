@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="케이스타타워 · 케이스타의원 3AI 보안 통합 협의안">
+<meta property="og:description" content="GPT-6.3-Astra · Claude Opus 5.5 · Gemini 4 Neon 3AI 심층 조사 | 2층 얍PC·10층 망 분리 &amp; 케이스타의원 스마트닥터 EMR·AI 보안 해법">
+<meta property="og:url" content="https://kmean-pixel.github.io/kstar-report-7f4e2a/">
+<title>케이스타타워 · 케이스타의원 3AI 심층 조사 및 통합 협의안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background, #ffffff);
+    color: var(--foreground, #0f172a);
+    font-family: 'Noto Sans KR', var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    font-size: 14.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+    .root {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px 14px 40px 14px;
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 15px 14px; }
+    .hero h1 { font-size: 18px; }
+    .card { padding: 14px 13px; }
+    .tab-btn { min-width: 96px; padding: 8px 8px; font-size: 12px; }
+  }
+
+  /* Hero Header */
+  .hero {
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 12px);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .b-blue { background: rgba(37, 99, 235, 0.12); color: #2563eb; border-color: rgba(37, 99, 235, 0.25); }
+  .b-purple { background: rgba(124, 58, 237, 0.12); color: #7c3aed; border-color: rgba(124, 58, 237, 0.25); }
+  .b-teal { background: rgba(13, 148, 136, 0.12); color: #0d9488; border-color: rgba(13, 148, 136, 0.25); }
+  .b-red { background: rgba(220, 38, 38, 0.12); color: #dc2626; border-color: rgba(220, 38, 38, 0.25); }
+  .b-amber { background: rgba(217, 119, 6, 0.14); color: #b45309; border-color: rgba(217, 119, 6, 0.28); }
+  .b-green { background: rgba(22, 163, 74, 0.12); color: #15803d; border-color: rgba(22, 163, 74, 0.25); }
+
+  .hero h1 {
+    margin: 0 0 6px 0;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--foreground, #0f172a);
+  }
+  .hero-sub {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted-foreground, #475569);
+  }
+  .mode-btn {
+    background: var(--secondary, #e2e8f0);
+    color: var(--secondary-foreground, #1e293b);
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .mode-btn:hover {
+    background: var(--accent, #dbeafe);
+    color: var(--accent-foreground, #1d4ed8);
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .kpi {
+    background: var(--background, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-left: 4px solid var(--primary, #2563eb);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi.danger { border-left-color: #dc2626; }
+  .kpi.warn { border-left-color: #d97706; }
+  .kpi.good { border-left-color: #16a34a; }
+  .kpi.info { border-left-color: #7c3aed; }
+  .kpi-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted-foreground, #64748b);
+    margin-bottom: 3px;
+  }
+  .kpi-val {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--foreground, #0f172a);
+    margin-bottom: 3px;
+  }
+  .kpi-desc {
+    font-size: 12px;
+    color: var(--muted-foreground, #475569);
+    line-height: 1.45;
+  }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+    background: var(--muted, #f1f5f9);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 12px);
+    margin-bottom: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .tab-btn {
+    flex: 1 1 auto;
+    min-width: 125px;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted-foreground, #475569);
+    font-family: inherit;
+    font-size: 12.8px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover {
+    background: var(--accent, #e2e8f0);
+    color: var(--accent-foreground, #0f172a);
+  }
+  .tab-btn.active {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+  }
+
+  /* Tab Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .root.show-all .panel { display: block; margin-bottom: 28px; }
+  .root.show-all .panel-divider { display: flex; }
+  .panel-divider {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0 12px 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary, #2563eb);
+    border-bottom: 2px solid var(--border, #cbd5e1);
+    padding-bottom: 6px;
+  }
+
+  /* Section Cards */
+  .card {
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 12px);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .card h2 {
+    margin: 0 0 10px 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--foreground, #0f172a);
+  }
+  .card h3 {
+    margin: 14px 0 8px 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--foreground, #0f172a);
+  }
+  .card p { margin: 0 0 8px 0; }
+  .card ul, .card ol { margin: 6px 0 10px 0; padding-left: 20px; }
+  .card li { margin-bottom: 5px; }
+
+  /* Callouts */
+  .callout {
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin: 10px 0 14px 0;
+    border: 1px solid var(--border, #e2e8f0);
+    background: var(--background, #ffffff);
+  }
+  .callout.c-red { border-left: 4px solid #dc2626; background: rgba(220, 38, 38, 0.05); }
+  .callout.c-amber { border-left: 4px solid #d97706; background: rgba(217, 119, 6, 0.06); }
+  .callout.c-green { border-left: 4px solid #16a34a; background: rgba(22, 163, 74, 0.06); }
+  .callout.c-blue { border-left: 4px solid #2563eb; background: rgba(37, 99, 235, 0.06); }
+  .callout-title {
+    font-weight: 800;
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+
+  /* Two-Column Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 12px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .subcard {
+    background: var(--background, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .subcard-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+  }
+
+  /* Tables */
+  .tbl-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+    background: var(--background, #ffffff);
+    margin: 10px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+    vertical-align: top;
+  }
+  th {
+    background: var(--muted, #f1f5f9);
+    font-weight: 700;
+    color: var(--foreground, #0f172a);
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .hl-row td { background: rgba(37, 99, 235, 0.05); }
+
+  /* SVG Diagram Containers */
+  .diagram-box {
+    background: var(--background, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 12px 0;
+    overflow-x: auto;
+  }
+  .diagram-box svg {
+    width: 100%;
+    height: auto;
+    min-width: 680px;
+    display: block;
+  }
+  .diagram-caption {
+    font-size: 12.2px;
+    color: var(--muted-foreground, #64748b);
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  /* Sub-tabs for 3 AI Profiles */
+  .ai-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .ai-tab {
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border, #cbd5e1);
+    background: var(--background, #ffffff);
+    color: var(--foreground, #0f172a);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ai-tab.active[data-ai="codex"] { background: #10b981; color: #ffffff; border-color: #059669; }
+  .ai-tab.active[data-ai="claude"] { background: #d97706; color: #ffffff; border-color: #b45309; }
+  .ai-tab.active[data-ai="gemini"] { background: #2563eb; color: #ffffff; border-color: #1d4ed8; }
+  .ai-pane { display: none; }
+  .ai-pane.active { display: block; }
+  .root.show-all .ai-pane { display: block; margin-bottom: 14px; }
+
+  /* Progress / Score Bars */
+  .bar-row {
+    margin-bottom: 10px;
+  }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .bar-track {
+    height: 10px;
+    background: var(--muted, #e2e8f0);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  /* Interactive Checklist */
+  .chk-progress {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--background, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+  }
+  .chk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--background, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 9px;
+    margin-bottom: 7px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .chk-item:hover { background: var(--accent, #f8fafc); }
+  .chk-item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary, #2563eb);
+    flex-shrink: 0;
+  }
+  .chk-item.done { opacity: 0.62; }
+  .chk-item.done .chk-text { text-decoration: line-through; }
+  .chk-meta {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #64748b);
+    margin-top: 2px;
+  }
+
+  /* Copyable Script Box */
+  .script-box {
+    background: var(--background, #ffffff);
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    position: relative;
+    margin: 8px 0;
+  }
+  .copy-btn {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    border: none;
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .copy-btn:hover { opacity: 0.9; }
+  code {
+    font-family: 'JetBrains Mono', var(--font-mono, monospace);
+    font-size: 12px;
+    background: var(--muted, #f1f5f9);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .mono { font-family: 'JetBrains Mono', var(--font-mono, monospace); }
+
+  /* Timeline */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .tl-step {
+    background: var(--background, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-top: 4px solid var(--primary, #2563eb);
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+  .tl-step.s1 { border-top-color: #dc2626; }
+  .tl-step.s2 { border-top-color: #d97706; }
+  .tl-step.s3 { border-top-color: #2563eb; }
+  .tl-step.s4 { border-top-color: #16a34a; }
+  .tl-tag { font-size: 11px; font-weight: 800; color: var(--muted-foreground, #64748b); }
+  .tl-title { font-size: 14px; font-weight: 800; margin: 2px 0 6px 0; }
+  .tl-step ul { margin: 0; padding-left: 17px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="root" id="appRoot">
+
+  <!-- HERO HEADER -->
+  <div class="hero">
+    <div class="hero-top">
+      <div class="badge-row">
+        <span class="badge b-green">GPT-6.3-Astra (Codex)</span>
+        <span class="badge b-amber">Claude Opus 5.5</span>
+        <span class="badge b-blue">Gemini 4 Neon</span>
+        <span class="badge b-red">1부 망분리 + 2부 케이스타의원 EMR 통합본</span>
+      </div>
+      <button class="mode-btn" id="toggleAllBtn" onclick="toggleAllMode()">전체 펼쳐보기 / 인쇄용</button>
+    </div>
+    <h1>케이스타타워 · 케이스타의원 네트워크 분리 &amp; EMR 보안 3AI 통합 협의안</h1>
+    <p class="hero-sub">2층 얍PC(200석 노하드 PC방 · LG 고정 공인 IP) + 1층 3개 매장(케이약국 포함) + 10층 공용 공유기(케이스타의원 PC 10대·스마트닥터 EMR · 에스퀸 · 지하1층 관리실) 실제 배선 및 6편 독립 보고서 교차 검증 결과 (2026-12-13)</p>
+
+    <div class="kpi-grid">
+      <div class="kpi danger">
+        <div class="kpi-label">1부 · 노석인 님 원안 (20만 L2 스위치)</div>
+        <div class="kpi-val">❌ 치명적 보완 필요</div>
+        <div class="kpi-desc">LG 미접촉 방향은 맞으나 <strong>2층 PC방 업링크 차단 불가</strong> + <strong>10층 공용 공유기 하단 3곳(병원 포함) 0% 분리</strong></div>
+      </div>
+      <div class="kpi warn">
+        <div class="kpi-label">1부 · 공유 유지 시 3AI 합의안</div>
+        <div class="kpi-val">2층 L3 + 10층 2단 격리</div>
+        <div class="kpi-desc">추가 배선 0m(포트 D 트렁크/경유). PC방 200석은 방화벽 밖 유지. 장비비 21~39만(+기사 검수 권장)</div>
+      </div>
+      <div class="kpi good">
+        <div class="kpi-label">2부 · 병원 단독 회선 비용 오해 해소</div>
+        <div class="kpi-val">월 3.1~4.4만 원 (오피스넷)</div>
+        <div class="kpi-desc">월 수십만 원 전용선 불필요! <strong>일반 기업 인터넷 100M~500M</strong>으로 2층 PC방·10층 타 매장과 100% 물리 분리</div>
+      </div>
+      <div class="kpi info">
+        <div class="kpi-label">2부 · AI 자작 보안 프로그램 판정</div>
+        <div class="kpi-val">자작 백신 ❌ / AI 관제 ✅</div>
+        <div class="kpi-desc">차단형 자작은 EMR DB 손상·면책 위험. <strong>검증된 OS/백신 방어 + AI 읽기전용 점검·백업/이상 경보 4종</strong>이 정답</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY TAB NAVIGATION -->
+  <div class="nav-tabs" id="mainTabs">
+    <button class="tab-btn active" onclick="openTab('tab-summary', this)">🏆 통합 협의안</button>
+    <button class="tab-btn" onclick="openTab('tab-diagrams', this)">🗺️ 구조 다이어그램</button>
+    <button class="tab-btn" onclick="openTab('tab-3ai', this)">🤖 3AI 개별 의견</button>
+    <button class="tab-btn" onclick="openTab('tab-hospital', this)">🏥 병원 EMR · AI보안</button>
+    <button class="tab-btn" onclick="openTab('tab-budget', this)">💰 장비·약관·협상</button>
+    <button class="tab-btn" onclick="openTab('tab-checklist', this)">✅ 오늘 실행 체크</button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 1: 통합 협의안 (Executive Consensus)                  -->
+  <!-- ========================================================= -->
+  <div class="panel active" id="tab-summary">
+    <div class="panel-divider">1. 3AI 통합 협의안 (Executive Summary)</div>
+
+    <div class="card">
+      <h2>🎯 3AI 만장일치 핵심 결론 5가지</h2>
+      <div class="callout c-red">
+        <div class="callout-title">핵심 발견 ① — 2층만 막아서는 병원이 단 1%도 지켜지지 않습니다 (이중 분기점)</div>
+        실제 배선은 2층 LG 스위치(4가닥: 곤트란쉐리에·초에헤어·케이약국·10층 단독선 D)뿐 아니라, <strong>10층 공용 공유기 1대</strong>에서 다시 <strong>10층 케이스타의원(병원 PC 10대·스마트닥터) · 11층 에스퀸 · 지하 1층 관리실</strong>이 한 LAN으로 섞이는 <strong>3겹 공유 구조</strong>입니다. 2층에 20만 원짜리 L2 스위치를 달아도 10층 공용 공유기 아래 3곳은 전혀 격리되지 않으며, 10층 공유기 하나가 장악되면 DNS 변조·중간자 공격으로 병원 PC 10대가 통째로 노출됩니다.
+      </div>
+      <div class="callout c-blue">
+        <div class="callout-title">핵심 발견 ② — 1부(건물 공유 유지 기간) 정답: "LG 미접촉 + 2층 L3 방화벽 + 10층 2단 격리"</div>
+        노석인 님의 우려(LG에 요청 시 계약 위반 노출 · 장비 교체 부담)를 100% 존중하되, 장비만 <strong>L2 스위치 → L3 방화벽</strong>으로 바꾸고 <strong>10층 공용 공유기를 철거</strong>합니다. <strong>2층 얍PC 200석 본선은 새 방화벽 바깥에 그대로 두어</strong> 새 장비가 고장 나도 PC방 영업은 0% 영향받게 설계합니다.
+      </div>
+      <div class="callout c-green">
+        <div class="callout-title">핵심 발견 ③ — 2부(케이스타의원) 단독 회선은 '수십만 원 전용선'이 아니라 '월 3.1~4.4만 원 기업 인터넷'</div>
+        의원 PC 10대 규모는 월 수십만 원짜리 전용회선(Leased Line)이 전혀 필요 없습니다. 통신 3사 <strong>기업용 오피스넷(100M 월 30,800원 / 500M 월 44,000원, 3년 약정 VAT 포함)</strong> 1회선만 10층 병원에 단독 인입하면 2층 PC방·에스퀸·관리실과 <strong>회선·장비·IP·법적 명의가 100% 물리 분리</strong>됩니다. 3년치 회선비 전체(110~160만 원)가 랜섬웨어·유출 사고 1회 포렌식 견적서 1장보다 저렴합니다. <strong>3AI 만장일치로 10층 케이스타의원(+1층 케이약국)은 1순위 단독 회선 분리를 권고합니다.</strong>
+      </div>
+      <div class="callout c-amber">
+        <div class="callout-title">핵심 발견 ④ — "회선 분리"만으론 부족, 실제 병원 랜섬웨어 1~3위는 원내 PC·원격접속·상시 외장하드!</div>
+        단독 회선은 전체 위험의 약 20~30%(공유망·IP 연좌·가용성·법적 정황)를 제거합니다. 나머지 70~80%는 <strong>① 직원 PC 피싱/카톡 첨부/불법 SW, ② 방치된 원격지원/RDP, ③ 패치 누락, ④ 서버에 상시 꽂혀 있어 동시 암호화되는 외장하드</strong>입니다. <strong>오늘 당장 0원으로 외장하드를 뽑아 보관하고, 복원 시험을 통과한 다중 오프라인/불변 백업</strong>을 만드는 것이 폐업급 사고를 막는 1순위입니다.
+      </div>
+      <div class="callout c-blue">
+        <div class="callout-title">핵심 발견 ⑤ — AI 보안 프로그램 합의: "메인 방어는 검증된 제품, AI는 읽기전용 관제·점검·알림"</div>
+        3AI 모두 <strong>AI 자작 백신/안티랜섬웨어/자동 DB 차단기는 반대</strong>했습니다(스마트닥터 MS-SQL `.mdf/.ldf` 손상, 전능아이티 유지보수 면책, 개인정보보호법 증빙 불가, 관리자 권한 공격면 증가). 대신 <strong>Windows Defender+ASR+방화벽+BitLocker(및 기업용 백신)</strong>을 메인 방패로 두고, AI로는 <strong>① 주간/월간 보안 건강검진(읽기전용) ② 백업 무결성·외장하드 미분리 알림 ③ 이상 로그인 경보 ④ 카나리아(미끼) 파일 조기경보</strong> 4종을 0원으로 구축하는 하이브리드 전략에 합의했습니다. <strong>(단, 환자 개인정보·원본 로그는 외부 AI 입력 절대 금지!)</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⚖️ 3AI 시각 차이가 있었던 3개 쟁점과 최종 협의 절충안</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:17%;">쟁점</th>
+              <th style="width:21%;">GPT-6.3-Astra</th>
+              <th style="width:21%;">Claude Opus 5.5</th>
+              <th style="width:21%;">Gemini 4 Neon</th>
+              <th style="width:20%;">★ 최종 통합 합의안</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>10층 분기점 장비 선택</strong><br>(공유 유지 시)</td>
+              <td><strong>2층 F2 + 10층 F10 이중 라우팅 방화벽</strong> (F10은 NAT 끄고 상태검사만, ~37~39만 원)</td>
+              <td><strong>2층 FW-1 + 10층 VLAN L2 스위치</strong> (포트 D 802.1Q 트렁크, 관리 지점 1곳, 총 70~150만 시공 포함)</td>
+              <td><strong>2층 L3 방화벽 + 10층 소형 L2 스위치</strong> (TP-Link 21만 / UniFi 30.5만, 배선 0m)</td>
+              <td><strong>2층 L3 + 10층 트렁크 L2 스위치</strong> 채택 (관리 1곳·비용 최소). 단, 10층 3구역 IP가 F2에서 구분되게 VLAN 41/42/43 분리.</td>
+            </tr>
+            <tr>
+              <td><strong>AI 카나리아(미끼) 자동 네트워크 차단</strong></td>
+              <td><strong>조건부 한정</strong> — 서버·진료 필수 PC 금지, 2주 검증된 비핵심 PC 1대만</td>
+              <td><strong>자동 차단 전면 금지</strong> — 오탐 시 진료 마비. 알림만 보내고 사람이 랜선 분리</td>
+              <td>2주 알림 검증 후 <strong>5초 내 미끼 2개 동시 변조 시</strong> 자동 차단 옵션</td>
+              <td><strong>'알림 + 세션 로그 덤프 + 사람 수동 분리'를 표준</strong>으로 채택. 서버 PC 자동 단절은 절대 금지!</td>
+            </tr>
+            <tr>
+              <td><strong>병원 단독 회선 시점</strong></td>
+              <td><strong>조건부 7일 검증 후 판정</strong> — 독립 경계 증빙 실패 시 즉시 월 30,800원 단독 전환</td>
+              <td><strong>즉시 1~3개월 내 필수</strong> — 판단 기준 6/6 모두 해당, 중과실 정황 제거 최우선</td>
+              <td><strong>1순위 강력 추천 (B안)</strong> — 월 4.4만 원 오피스넷 500M + UCG-Ultra 조합 최적</td>
+              <td><strong>1~3개월 내 케이스타의원·케이약국 1순위 단독 오피스넷(월 3.1~4.4만 원) 분리</strong>. 공사 전까지만 0원 하드닝 + 2단 격리.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📅 3AI 통합 단계별 실행 로드맵</h2>
+      <div class="timeline">
+        <div class="tl-step s1">
+          <div class="tl-tag">STEP 1 · 오늘 당장 (0원)</div>
+          <div class="tl-title">🚨 폐업급 구멍 즉시 봉쇄</div>
+          <ul>
+            <li>과거 자료 <strong>외장 HDD 즉시 분리</strong>·봉인 보관</li>
+            <li><strong>10층 공용 공유기</strong> 비번 변경·원격관리 OFF·DNS 변조 확인·Wi-Fi OFF</li>
+            <li>의원 공유기 <strong>AP 모드 여부</strong> 확인 + 포트포워딩/UPnP/RDP 제거</li>
+            <li>서버 PC 웹서핑·카톡 금지 + 전능아이티 서면 질의 발송</li>
+          </ul>
+        </div>
+        <div class="tl-step s2">
+          <div class="tl-tag">STEP 2 · 1~2주 내 (0~45만 원)</div>
+          <div class="tl-title">🛡️ 복원 검증 + AI 관제 가동</div>
+          <ul>
+            <li>암호화 외장 HDD 2개 구매 → <strong>전능아이티 지원 백업 + 격리 PC 차트·사진 동시 복원 시험</strong></li>
+            <li>노석인 님과 게임사 가맹 IP 5분 교차검증 + 2단 격리 협의</li>
+            <li><strong>AI 읽기전용 점검·백업/외장하드 미분리 알림·카나리아 알림</strong> 가동</li>
+            <li>병원 공유기 DNS <code>1.1.1.2</code>/<code>9.9.9.9</code> + 게스트 Wi-Fi 격리</li>
+          </ul>
+        </div>
+        <div class="tl-step s3">
+          <div class="tl-tag">STEP 3 · 1~3개월 (핵심 완성)</div>
+          <div class="tl-title">🏥 의원·약국 1순위 독립</div>
+          <ul>
+            <li><strong>케이스타의원 단독 오피스넷(월 3.1~4.4만 원)</strong> 개통 + 10층 공용선 물리 제거</li>
+            <li>병원 소유 <strong>보안 라우터(UCG-Ultra ~23만) 또는 소형 UTM</strong> + EMR/환자 Wi-Fi VLAN 분리</li>
+            <li>1층 케이약국 독립 병행 / 나머지 상가 <strong>2층 L3 + 10층 L2 2단 격리</strong> 시공</li>
+            <li>기업용 백신 11대(V3/Bitdefender 월 ~2.5만) + UPS + 문서 세트</li>
+          </ul>
+        </div>
+        <div class="tl-step s4">
+          <div class="tl-tag">STEP 4 · 3~12개월 (장기 출구)</div>
+          <div class="tl-title">🏛️ 건물 전체 완전 정상화</div>
+          <ul>
+            <li>병원 <strong>불변 스냅샷(WORM) NAS</strong> 또는 <strong>스마트닥터 네이버 IDC 클라우드 백업</strong> 결합 (3-2-1-1-0 완성)</li>
+            <li>에스퀸·관리실·곤트란쉐리에·초에헤어 순차 개별 회선(또는 통신사 정식 승인 공용회선) 전환</li>
+            <li>월 1회 접속기록 점검 + 분기별 복구·비상 훈련 정착</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 2: 구조 다이어그램 (Custom Inline SVG Diagrams)       -->
+  <!-- ========================================================= -->
+  <div class="panel" id="tab-diagrams">
+    <div class="panel-divider">2. 네트워크 · 보안 아키텍처 다이어그램 (현재 vs 석인안 vs 통합안)</div>
+
+    <!-- DIAGRAM 1: CURRENT STATE -->
+    <div class="card">
+      <h2>🔴 도식 ① 현재 실제 배선 구조 &amp; 4대 치명적 위험 경로</h2>
+      <p>2층 LG 메인 스위치(고정 공인 IP 직결)와 <strong>10층 공용 공유기</strong>라는 <strong>이중 분기점(3겹 공유망)</strong> 때문에, PC방 200석·타 상가·병원 EMR·상시 외장하드가 모두 연쇄 위험에 노출되어 있습니다.</p>
+      <div class="diagram-box">
+        <svg viewBox="0 0 920 450" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR', sans-serif">
+          <defs>
+            <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+          </defs>
+
+          <!-- Internet -->
+          <rect x="360" y="10" width="200" height="36" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="460" y="33" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">🌐 LG U+ 국사 (PC방 전용회선)</text>
+          <line x1="460" y1="46" x2="460" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+          <!-- 2F LG Main Switch -->
+          <rect x="130" y="74" width="660" height="58" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="460" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b">2층 얍PC LG 메인 스위치 (임대장비 · 고정 공인 IP 직결 · 망분리 미확인)</text>
+          <text x="460" y="119" text-anchor="middle" font-size="11.5" fill="#b91c1c">⚠ 동네 ① : 200석 PC방 손님·노하드 서버와 1층/10층 공유기 WAN이 동일 공인 L2 구간 노출 가능</text>
+
+          <!-- Vertical lines from LG Switch -->
+          <!-- PC Bang -->
+          <line x1="180" y1="132" x2="110" y2="182" stroke="#64748b" stroke-width="2" marker-end="url(#arr-gray)"/>
+          <rect x="20" y="184" width="175" height="90" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+          <text x="107" y="207" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">2층 얍PC PC방</text>
+          <text x="107" y="226" text-anchor="middle" font-size="11.5" fill="#7c2d12">• 200석 노하드(서버 부팅)</text>
+          <text x="107" y="243" text-anchor="middle" font-size="11.5" fill="#7c2d12">• 불특정 다수 공용 단말</text>
+          <text x="107" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">월 300~400만(회선+가맹IP)</text>
+
+          <!-- Port A -->
+          <line x1="300" y1="132" x2="265" y2="182" stroke="#64748b" stroke-width="2" marker-end="url(#arr-gray)"/>
+          <text x="260" y="160" font-size="11" font-weight="700" fill="#475569">포트 A</text>
+          <rect x="208" y="184" width="114" height="72" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="265" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">1층 곤트란쉐리에</text>
+          <text x="265" y="224" text-anchor="middle" font-size="11" fill="#475569">개별 공유기(WAN)</text>
+          <text x="265" y="242" text-anchor="middle" font-size="10.5" fill="#64748b">고정 공인 IP 직결</text>
+
+          <!-- Port B -->
+          <line x1="420" y1="132" x2="395" y2="182" stroke="#64748b" stroke-width="2" marker-end="url(#arr-gray)"/>
+          <text x="385" y="160" font-size="11" font-weight="700" fill="#475569">포트 B</text>
+          <rect x="334" y="184" width="114" height="72" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="391" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">1층 초에헤어</text>
+          <text x="391" y="224" text-anchor="middle" font-size="11" fill="#475569">개별 공유기(WAN)</text>
+          <text x="391" y="242" text-anchor="middle" font-size="10.5" fill="#64748b">고정 공인 IP 직결</text>
+
+          <!-- Port C (Pharmacy) -->
+          <line x1="540" y1="132" x2="520" y2="182" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+          <text x="506" y="160" font-size="11" font-weight="700" fill="#dc2626">포트 C</text>
+          <rect x="460" y="184" width="122" height="78" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="521" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">★ 1층 케이약국</text>
+          <text x="521" y="224" text-anchor="middle" font-size="11" fill="#7f1d1d">개별 공유기(WAN)</text>
+          <text x="521" y="241" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">조제·처방 민감정보</text>
+
+          <!-- Port D -> 10F Shared Router -->
+          <line x1="700" y1="132" x2="735" y2="182" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-red)"/>
+          <text x="725" y="160" font-size="11" font-weight="800" fill="#dc2626">포트 D (단독선 1가닥)</text>
+          <rect x="602" y="184" width="298" height="72" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="6,3"/>
+          <text x="751" y="206" text-anchor="middle" font-size="13" font-weight="800" fill="#7f1d1d">🚨 10층 공용 공유기 1대 (최대 취약점!)</text>
+          <text x="751" y="224" text-anchor="middle" font-size="11" fill="#991b1b">• 동네 ② : 3곳이 한 LAN 혼재 · 병원 권한 없음</text>
+          <text x="751" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">• 점령 시 DNS 변조 / MITM으로 병원 전체 감염</text>
+
+          <!-- 10F Sub-branches -->
+          <line x1="650" y1="256" x2="555" y2="306" stroke="#64748b" stroke-width="2" marker-end="url(#arr-gray)"/>
+          <line x1="751" y1="256" x2="700" y2="306" stroke="#64748b" stroke-width="2" marker-end="url(#arr-gray)"/>
+          <line x1="830" y1="256" x2="835" y2="306" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-red)"/>
+
+          <!-- 11F S-Queen -->
+          <rect x="470" y="308" width="140" height="58" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="540" y="331" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">11층 에스퀸</text>
+          <text x="540" y="350" text-anchor="middle" font-size="10.5" fill="#475569">10층 공용 LAN 소속</text>
+
+          <!-- B1 Management -->
+          <rect x="622" y="308" width="140" height="58" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="692" y="331" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">지하 1층 관리실</text>
+          <text x="692" y="350" text-anchor="middle" font-size="10.5" fill="#b45309">CCTV/설비 봇넷 위험</text>
+
+          <!-- 10F K-Star Clinic -->
+          <rect x="774" y="308" width="132" height="128" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="840" y="328" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">🏥 10층 케이스타의원</text>
+          <text x="840" y="346" text-anchor="middle" font-size="10.5" fill="#7f1d1d">의원 내부 공유기(이중NAT)</text>
+          <rect x="786" y="355" width="108" height="32" rx="6" fill="#ffffff" stroke="#ef4444" stroke-width="1.2"/>
+          <text x="840" y="370" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">스마트닥터 서버 1대</text>
+          <text x="840" y="382" text-anchor="middle" font-size="9.5" fill="#64748b">+ 진료 PC 약 10대</text>
+          <rect x="786" y="395" width="108" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+          <text x="840" y="409" text-anchor="middle" font-size="10" font-weight="800" fill="#b91c1c">⚠ 외장 HDD 백업</text>
+          <text x="840" y="420" text-anchor="middle" font-size="9" fill="#991b1b">(상시연결 시 동시 암호화)</text>
+
+          <!-- Lateral red arrows inside 10F -->
+          <path d="M 610 338 Q 616 322 622 338" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2"/>
+          <path d="M 762 338 Q 768 322 774 338" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2"/>
+
+          <!-- Risk callout box on bottom left -->
+          <rect x="20" y="302" width="428" height="134" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="36" y="325" font-size="12.5" font-weight="800" fill="#92400e">⚡ 현재 구조에서 뚫려 있는 4대 치명적 경로</text>
+          <text x="36" y="347" font-size="11.5" fill="#78350f">1. [10층 LAN 혼재] 에스퀸·관리실 ↔ 의원 공유기 WAN 같은 동네 (AP모드면 전면 노출)</text>
+          <text x="36" y="367" font-size="11.5" fill="#78350f">2. [아웃바운드 개방] 매장·병원 PC → 10층 LAN · 2층 PC방 노하드 대역 자유 접근</text>
+          <text x="36" y="387" font-size="11.5" fill="#78350f">3. [공인 IP 연좌제] 6개 사업장 모든 트래픽이 얍PC PC방 명의 IP로 발신</text>
+          <text x="36" y="407" font-size="11.5" fill="#78350f">4. [원내 1차 경로] 직원 피싱·방치된 원격지원·상시 연결 외장하드 동시 암호화</text>
+          <text x="36" y="426" font-size="11" font-weight="700" fill="#b91c1c">→ 2층에 20만 원 L2 스위치만 달아서는 1·2·3·4번 모두 해결되지 않음!</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- DIAGRAM 2: SEOKIN PLAN LIMITATION -->
+    <div class="card">
+      <h2>🟡 도식 ② 노석인 님 원안 ("2층 20만 원 L2 관리형 스위치")의 실제 차단 범위 vs 뚫리는 구멍</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 920 315" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR', sans-serif">
+          <defs>
+            <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+            <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+            </marker>
+          </defs>
+
+          <!-- LG Switch + PC Bang -->
+          <rect x="24" y="16" width="230" height="72" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+          <text x="139" y="41" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">2층 얍PC (노하드 200석)</text>
+          <text x="139" y="61" text-anchor="middle" font-size="11" fill="#7c2d12">노하드 서버 · 카운터 · 좌석</text>
+          <text x="139" y="77" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">LG 스위치에 직접 연결</text>
+
+          <line x1="254" y1="52" x2="348" y2="52" stroke="#dc2626" stroke-width="2.5" marker-start="url(#m-red)" marker-end="url(#m-red)"/>
+          <rect x="352" y="18" width="240" height="68" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="472" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">2층 LG 메인 스위치</text>
+          <text x="472" y="66" text-anchor="middle" font-size="11" fill="#b91c1c">업링크 포트는 격리 예외 (양방향 열림!)</text>
+
+          <!-- Uplink open warning -->
+          <line x1="472" y1="86" x2="472" y2="128" stroke="#dc2626" stroke-width="3" marker-start="url(#m-red)" marker-end="url(#m-red)"/>
+          <rect x="488" y="94" width="390" height="28" rx="6" fill="#fee2e2" stroke="#ef4444"/>
+          <text x="500" y="112" font-size="11.5" font-weight="800" fill="#b91c1c">❌ 구멍 1: 업링크(매장 ↔ 2층 PC방) L2 포트 격리로 차단 불가!</text>
+
+          <!-- 200k L2 Switch -->
+          <rect x="190" y="132" width="560" height="52" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+          <text x="470" y="155" text-anchor="middle" font-size="13" font-weight="800" fill="#854d0e">[석인안] 20만 원 L2 관리형 스위치 (Port Isolation 적용)</text>
+          <text x="470" y="174" text-anchor="middle" font-size="11" fill="#a16207">✅ 포트 A ↔ B ↔ C ↔ D 사이 직접 L2 프레임만 차단 (단, 상위 게이트웨이 L3 우회·DHCP/QoS 통제 취약)</text>
+
+          <!-- 4 downlinks -->
+          <line x1="250" y1="184" x2="170" y2="230" stroke="#16a34a" stroke-width="2"/>
+          <line x1="360" y1="184" x2="310" y2="230" stroke="#16a34a" stroke-width="2"/>
+          <line x1="470" y1="184" x2="455" y2="230" stroke="#16a34a" stroke-width="2"/>
+          <line x1="640" y1="184" x2="720" y2="224" stroke="#dc2626" stroke-width="2.5" marker-end="url(#m-red)"/>
+
+          <!-- Blocked badges between A-B-C -->
+          <rect x="225" y="246" width="28" height="20" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="239" y="260" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">차단</text>
+          <rect x="370" y="246" width="28" height="20" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="384" y="260" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">차단</text>
+
+          <rect x="105" y="232" width="115" height="52" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+          <text x="162" y="254" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">곤트란쉐리에</text>
+          <text x="162" y="272" text-anchor="middle" font-size="10" fill="#15803d">L2 직접만 차단</text>
+
+          <rect x="258" y="232" width="108" height="52" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+          <text x="312" y="254" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">초에헤어</text>
+          <text x="312" y="272" text-anchor="middle" font-size="10" fill="#15803d">L2 직접만 차단</text>
+
+          <rect x="403" y="232" width="110" height="52" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+          <text x="458" y="254" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">★ 케이약국</text>
+          <text x="458" y="272" text-anchor="middle" font-size="10" fill="#15803d">L2 직접만 차단</text>
+
+          <!-- 10F completely unisolated! -->
+          <rect x="545" y="226" width="350" height="74" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="720" y="248" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">❌ 구멍 2: 10층 공용 공유기 하단 0% 격리!</text>
+          <text x="720" y="268" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7f1d1d">[10층 케이스타의원(병원)] ↔ [11층 에스퀸] ↔ [지하1층 관리실]</text>
+          <text x="720" y="286" text-anchor="middle" font-size="10.5" fill="#b91c1c">2층 스위치 눈에는 '포트 D 1가닥'으로만 보여 10층 내부는 그대로 한 방!</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- DIAGRAM 3: RECOMMENDED 3AI TARGET ARCHITECTURE -->
+    <div class="card">
+      <h2>🟢 도식 ③ 3AI 통합 목표 아키텍처 (단기 2단 격리 + 중기 의원·약국 단독 회선 완성형)</h2>
+      <p><strong>왼쪽</strong>은 공유를 유지하는 상가용 <strong>2층 L3 방화벽 + 10층 802.1Q 트렁크 L2 스위치</strong>(추가 배선 0m, PC방 200석 무영향), <strong>오른쪽</strong>은 1~3개월 내 최우선 분리하는 <strong>케이스타의원 단독 오피스넷(월 3.1~4.4만 원) + 원내 VLAN + 검증된 방어·AI 관제 5중 방어선</strong>입니다.</p>
+      <div class="diagram-box">
+        <svg viewBox="0 0 920 465" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR', sans-serif">
+          <defs>
+            <marker id="g-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+            </marker>
+            <marker id="b-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+
+          <!-- LEFT PANEL: SHARED BUILDING 2-TIER ISOLATION -->
+          <rect x="10" y="10" width="470" height="445" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <rect x="22" y="20" width="446" height="30" rx="7" fill="#dbeafe"/>
+          <text x="245" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">1부 · 건물 공유 유지 구간 (2층+10층 2단 L3 격리)</text>
+
+          <!-- LG Switch (untouched) -->
+          <rect x="30" y="62" width="430" height="46" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+          <text x="245" y="83" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">2층 LG 메인 스위치 (건드리지 않음)</text>
+          <text x="245" y="100" text-anchor="middle" font-size="10.5" fill="#475569">얍PC 200석 본선은 좌측 독립 유지 · 타 매장용은 비가맹 포트 1개만 연결</text>
+
+          <!-- Split to PC Bang & L3 FW -->
+          <line x1="115" y1="108" x2="105" y2="142" stroke="#16a34a" stroke-width="2" marker-end="url(#g-arr)"/>
+          <line x1="330" y1="108" x2="330" y2="142" stroke="#2563eb" stroke-width="2.5" marker-end="url(#b-arr)"/>
+
+          <!-- PC Bang safe outside -->
+          <rect x="24" y="146" width="160" height="82" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+          <text x="104" y="169" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">2층 얍PC 200석</text>
+          <text x="104" y="188" text-anchor="middle" font-size="10.5" fill="#15803d">✅ 방화벽 바깥 유지</text>
+          <text x="104" y="205" text-anchor="middle" font-size="10.5" fill="#15803d">새 장비 고장 시</text>
+          <text x="104" y="220" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">PC방 영향 0%</text>
+
+          <!-- 2F L3 Firewall -->
+          <rect x="198" y="146" width="268" height="106" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="332" y="167" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">🛡️ 2층 L3 방화벽 (FW-1)</text>
+          <text x="332" y="185" text-anchor="middle" font-size="10.5" fill="#1e40af">UniFi UCG-Ultra / TP-Link ER605 v2</text>
+          <text x="210" y="204" font-size="10.5" fill="#1e3a8a">• 모든 VLAN 간 L2+L3 양방향 DROP</text>
+          <text x="210" y="220" font-size="10.5" fill="#1e3a8a">• 2층 PC방 대역/사설망 접근 DROP</text>
+          <text x="210" y="236" font-size="10.5" fill="#1e3a8a">• 구역별 QoS 상한 + NAT 로그 보관</text>
+
+          <!-- Downlinks from FW-1 -->
+          <line x1="230" y1="252" x2="95" y2="292" stroke="#2563eb" stroke-width="1.8" marker-end="url(#b-arr)"/>
+          <line x1="280" y1="252" x2="210" y2="292" stroke="#2563eb" stroke-width="1.8" marker-end="url(#b-arr)"/>
+          <line x1="395" y1="252" x2="395" y2="292" stroke="#16a34a" stroke-width="2.5" marker-end="url(#g-arr)"/>
+
+          <!-- 1F Shops -->
+          <rect x="24" y="294" width="122" height="54" rx="8" fill="#ffffff" stroke="#3b82f6"/>
+          <text x="85" y="315" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">곤트란쉐리에</text>
+          <text x="85" y="333" text-anchor="middle" font-size="10" fill="#2563eb">VLAN 10 (완전 격리)</text>
+
+          <rect x="154" y="294" width="112" height="54" rx="8" fill="#ffffff" stroke="#3b82f6"/>
+          <text x="210" y="315" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">초에헤어</text>
+          <text x="210" y="333" text-anchor="middle" font-size="10" fill="#2563eb">VLAN 20 (완전 격리)</text>
+
+          <!-- Trunk label -->
+          <text x="404" y="277" font-size="10" font-weight="800" fill="#15803d">포트 D 트렁크</text>
+          <text x="404" y="289" font-size="9.5" fill="#166534">(배선 0m 재활용)</text>
+
+          <!-- 10F Managed L2 Switch -->
+          <rect x="278" y="294" width="190" height="56" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+          <text x="373" y="314" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">10층 VLAN 스위치 (교체)</text>
+          <text x="373" y="330" text-anchor="middle" font-size="10" fill="#15803d">공용 공유기 완전 철거!</text>
+          <text x="373" y="343" text-anchor="middle" font-size="9.5" fill="#475569">USW-Flex-Mini / TL-SG2008</text>
+
+          <!-- 10F Isolated Branches -->
+          <line x1="330" y1="350" x2="315" y2="384" stroke="#16a34a" stroke-width="1.8" marker-end="url(#g-arr)"/>
+          <line x1="415" y1="350" x2="420" y2="384" stroke="#16a34a" stroke-width="1.8" marker-end="url(#g-arr)"/>
+          <rect x="255" y="388" width="102" height="50" rx="8" fill="#ffffff" stroke="#16a34a"/>
+          <text x="306" y="409" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">11층 에스퀸</text>
+          <text x="306" y="426" text-anchor="middle" font-size="10" fill="#15803d">VLAN 42 격리</text>
+
+          <rect x="366" y="388" width="102" height="50" rx="8" fill="#ffffff" stroke="#16a34a"/>
+          <text x="417" y="409" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">지하 1층 관리실</text>
+          <text x="417" y="426" text-anchor="middle" font-size="10" fill="#15803d">VLAN 43 격리</text>
+
+          <!-- Note on temporary clinic/pharmacy VLAN -->
+          <rect x="24" y="362" width="220" height="76" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+          <text x="34" y="382" font-size="11" font-weight="800" fill="#92400e">⏳ 임시 과도기 (1~3개월 전까지)</text>
+          <text x="34" y="399" font-size="10.5" fill="#78350f">• 케이약국(V30)·케이스타의원(V41)도</text>
+          <text x="34" y="414" font-size="10.5" fill="#78350f">  독립 전까지 이 2단 VLAN으로 우선 격리</text>
+          <text x="34" y="429" font-size="10.5" font-weight="700" fill="#b45309">• 독립 완료 후 물리 랜선 완전 제거!</text>
+
+          <!-- RIGHT PANEL: K-STAR CLINIC INDEPENDENT 5-LAYER DEFENSE -->
+          <rect x="492" y="10" width="418" height="445" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+          <rect x="504" y="20" width="394" height="30" rx="7" fill="#dcfce7"/>
+          <text x="701" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">2부 · 🏥 케이스타의원 독립 5중 방어선 (1순위)</text>
+
+          <!-- Dedicated Office Internet -->
+          <rect x="518" y="62" width="366" height="44" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+          <text x="701" y="81" text-anchor="middle" font-size="12.5" font-weight="800" fill="#15803d">🌐 병원 명의 단독 기업 인터넷 (오피스넷)</text>
+          <text x="701" y="98" text-anchor="middle" font-size="10.5" fill="#166534">월 3.1~4.4만 원 · 2층 PC방/10층 타 매장과 물리 100% 단절!</text>
+          <line x1="701" y1="106" x2="701" y2="128" stroke="#16a34a" stroke-width="2" marker-end="url(#g-arr)"/>
+
+          <!-- Clinic Firewall / UTM -->
+          <rect x="518" y="130" width="366" height="50" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+          <text x="701" y="150" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">🛡️ 병원 소유 보안 라우터 / UTM (IPS + DNS 보안)</text>
+          <text x="701" y="169" text-anchor="middle" font-size="10.5" fill="#1e40af">UCG-Ultra(~23만) 또는 소형 UTM · 인바운드 전면 차단 · Cloudflare/Quad9</text>
+
+          <!-- Clinic Internal VLANs -->
+          <line x1="615" y1="180" x2="615" y2="206" stroke="#2563eb" stroke-width="2" marker-end="url(#b-arr)"/>
+          <line x1="805" y1="180" x2="805" y2="206" stroke="#64748b" stroke-width="2"/>
+
+          <!-- VLAN 10 EMR -->
+          <rect x="510" y="208" width="218" height="122" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="619" y="228" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">VLAN 10 · EMR 진료망</text>
+          <rect x="520" y="236" width="198" height="42" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="619" y="253" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">스마트닥터 전용 서버 PC</text>
+          <text x="619" y="269" text-anchor="middle" font-size="9.5" fill="#1e40af">웹/카톡 금지 · 10대 IP만 DB허용 · UPS</text>
+          <rect x="520" y="284" width="198" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="619" y="300" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">원내 진료 PC 10대</text>
+          <text x="619" y="315" text-anchor="middle" font-size="9.5" fill="#475569">표준계정 · Defender+ASR/V3 · RDP OFF</text>
+
+          <!-- VLAN 20 Guest Wi-Fi -->
+          <rect x="738" y="208" width="156" height="58" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="816" y="229" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">VLAN 20 · 환자 Wi-Fi</text>
+          <text x="816" y="246" text-anchor="middle" font-size="10" fill="#64748b">기존 공유기 AP 모드</text>
+          <text x="816" y="259" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">EMR망 접근 100% 차단</text>
+
+          <!-- Backup Box -->
+          <rect x="738" y="274" width="156" height="56" rx="9" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8"/>
+          <text x="816" y="294" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">💾 3-2-1-1-0 백업</text>
+          <text x="816" y="310" text-anchor="middle" font-size="9.5" fill="#713f12">에어갭 HDD 2~3개 교대</text>
+          <text x="816" y="323" text-anchor="middle" font-size="9.5" fill="#713f12">(+WORM NAS / 네이버IDC)</text>
+
+          <!-- AI Monitoring Layer -->
+          <rect x="510" y="344" width="384" height="98" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="702" y="365" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">🤖 AI 관제·보조 자동화 계층 (읽기 전용 · 알림 중심 · 0원)</text>
+          <text x="524" y="385" font-size="10.5" fill="#4c1d95">① 주간/월간 11대 보안 건강검진 (원격툴·패치·백신·USB 자동 감사)</text>
+          <text x="524" y="402" font-size="10.5" fill="#4c1d95">② 백업 무결성 &amp; 외장하드 미분리 경보 (10분 초과 연결 시 원장님 알림)</text>
+          <text x="524" y="419" font-size="10.5" fill="#4c1d95">③ 카나리아(미끼) + 로그인 실패(4625/18456) 경보 (⚠ 서버 자동단절·환자정보 전송 금지)</text>
+        </svg>
+      </div>
+      <div class="diagram-caption">
+        <span>✅ <strong>1층 케이약국</strong>도 1~3개월 내 별도 기업 인터넷(월 3~4.4만 원) 독립 분리 강력 권고</span>
+        <span>✅ <strong>기존 10층 공용 공유기</strong>는 절대 버리지 말고 비상 원복용으로 최소 1개월 보관</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 3: 3AI 개별 심층 의견 비교                            -->
+  <!-- ========================================================= -->
+  <div class="panel" id="tab-3ai">
+    <div class="panel-divider">3. 3AI 개별 심층 의견 비교 (GPT-6.3-Astra · Claude Opus 5.5 · Gemini 4 Neon)</div>
+
+    <div class="card">
+      <h2>📊 6대 핵심 쟁점별 3AI 독립 판정 비교표</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:16%;">평가 쟁점</th>
+              <th style="width:28%;">🟢 GPT-6.3-Astra (Codex)<br><span style="font-weight:500;font-size:11px;">패킷·프로토콜·엔지니어링 감사</span></th>
+              <th style="width:28%;">🟠 Claude Opus 5.5<br><span style="font-weight:500;font-size:11px;">약관·의료법·개인정보·거버넌스</span></th>
+              <th style="width:28%;">🔵 Gemini 4 Neon<br><span style="font-weight:500;font-size:11px;">한국 실구매 장비·예산·현장 운영</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 석인안 판정</strong><br>(20만 L2 스위치)</td>
+              <td><strong>치명적 보완 필요.</strong> P1↔P2 직접 L2만 차단. 업링크(PC방) 및 D 하단 10층 3곳은 무방비. 로컬 Proxy ARP·게이트웨이 L3 재전달 가능.</td>
+              <td><strong>방향 정답·도구 오답.</strong> LG 미접촉은 타당하나 L2는 병원 보호 효과 0점, 책임 공백, 약관·연좌 리스크 그대로 잔존.</td>
+              <td><strong>절대 비추천(★☆☆☆☆).</strong> 2층+10층 이중 분기점 0% 해결 + L2 루프/가짜 DHCP 역류 시 200석 노하드 3초 만에 마비 위험.</td>
+            </tr>
+            <tr>
+              <td><strong>2. 1부 권장 장비 &amp; 예산</strong></td>
+              <td><strong>F2 + F10 이중 라우팅 방화벽</strong> (F10 무변환). L009UiGS-RM 2대 <strong>369,960원</strong> 또는 Omada 조합 <strong>393,590원</strong> (시공 별도).</td>
+              <td><strong>2층 FW-1 + 10층 VLAN 스위치</strong> (트렁크). 장비 30~55만 + 2개소 전문 시공 40~80만 = <strong>총 70~150만 원</strong>.</td>
+              <td><strong>2층 L3 + 10층 트렁크 L2</strong>. 20만 예산 시 <strong>ER605+SG2008 (~21만)</strong>, 최강 UI·IPS는 <strong>UCG-Ultra+Flex Mini (~30.5만)</strong> + 기사 1회(~20~30만).</td>
+            </tr>
+            <tr>
+              <td><strong>3. 10층 의원 이중 NAT 진단</strong></td>
+              <td>외부 신규 유입은 2중 차단되나 <strong>의원→10층 LAN·PC방 발신 열림</strong>, 공용 공유기 탈취 시 DNS/DHCP/가용성 통제권 상실, 3중 NAT 피해야 함.</td>
+              <td><strong>AP(브리지) 모드 오설정 여부 1순위 확인!</strong> 10층 공용 공유기 = 병원의 게이트웨이·DNS라 장악 시 파밍·MITM 직격.</td>
+              <td>유일한 득은 에스퀸/관리실 인바운드 1차 차단뿐. <strong>단일 장애점(SPOF) + DNS 변조 + 아웃바운드 전면 개방</strong>이 치명적 실.</td>
+            </tr>
+            <tr>
+              <td><strong>4. 병원 단독 회선 판정</strong></td>
+              <td><strong>7일 경계 시험 후 No-Go 시 즉시 전환.</strong> LG 오피스넷 100M <strong>월 30,800원</strong>(연 36.9만). 연 1.23시간 진료 중단만 막아도 회수.</td>
+              <td><strong>6개 판단 기준 전부 해당 → 즉시 1~3개월 내 필수.</strong> 소호 기업 인터넷 <strong>월 3~6만 원</strong>. 단, 전체 위험의 20~30%만 해결하므로 0원 조치 병행 필수.</td>
+              <td><strong>최우선 추천(B안).</strong> 기업용 오피스넷 500M <strong>월 44,000원</strong> + UCG-Ultra(~23만) + 에어갭 HDD 조합이 가성비 압도적 1위(87.8점).</td>
+            </tr>
+            <tr>
+              <td><strong>5. AI 자작 보안 프로그램</strong></td>
+              <td><strong>방어 엔진 자작 기각</strong>(SQL `.mdf/.ldf` 손상). 점검·경보 4종 우선. 자동 격리는 <strong>검증된 비핵심 PC 1대 한정</strong>(서버 금지).</td>
+              <td><strong>차단형 자작 전면 금지</strong>(전능아이티 면책·법적 불인정·새 공격면). <strong>읽기 전용 감사·알림 봇·교육·규칙 초안</strong>만. 환자정보 외부 AI 입력 엄금!</td>
+              <td><strong>백신 자작 절대 불가</strong>(커널 서명·DB 충돌). 대신 PowerShell 기반 <strong>하드닝·백업검증·카나리아·주간검진 4종</strong> 0원 구축 적극 권장.</td>
+            </tr>
+            <tr>
+              <td><strong>6. 스마트닥터 백업 &amp; 법규 핵심</strong></td>
+              <td><strong>복원 시험 전엔 백업 미확인!</strong> 네이버 IDC는 주 3회(금~월 72h 공백) + 사진 포함 범위 확인 필수. <strong>2026.12.10 시행 의료법 시행규칙 제16조(열람 접속기록)</strong> 강조.</td>
+              <td><strong>의원에 망분리는 법정 의무 아님</strong>(대규모만). 핵심은 <strong>중과실 정황 제거</strong>(징벌적 배상 5배·과징금 매출 3% / 2026.9 개정 최대 10%). 감염 1~3위는 원내 PC·원격·미패치.</td>
+              <td>외장 HDD 1개는 동시 암호화 참사. <strong>BitLocker 암호화 에어갭 HDD 2~3개 교대+잠금함(~15~38만)</strong> 또는 <strong>시놀로지 DS224+ WORM 불변 스냅샷(~70~85만)</strong> 비교.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INDIVIDUAL AI DEEP PROFILES -->
+    <div class="card">
+      <h2>🔍 각 AI 개별 심층 보고서 요약 (클릭해 전환)</h2>
+      <div class="ai-tabs">
+        <button class="ai-tab active" data-ai="codex" onclick="openAi('ai-codex', this)">🟢 GPT-6.3-Astra (Codex)</button>
+        <button class="ai-tab" data-ai="claude" onclick="openAi('ai-claude', this)">🟠 Claude Opus 5.5</button>
+        <button class="ai-tab" data-ai="gemini" onclick="openAi('ai-gemini', this)">🔵 Gemini 4 Neon</button>
+      </div>
+
+      <!-- CODEX -->
+      <div class="ai-pane active" id="ai-codex">
+        <div class="grid-2">
+          <div class="subcard">
+            <div class="subcard-head">
+              <strong>1부 · 기술·패킷·노하드 감사 핵심</strong>
+              <span class="badge b-green">report-codex.md</span>
+            </div>
+            <ul>
+              <li><strong>정밀 패킷 감사</strong>: L2 Port Isolation은 같은 스위치 내 프레임만 막을 뿐, 상위 게이트웨이의 <strong>로컬 Proxy ARP/동일 인터페이스 재전달</strong> 및 업링크(LG→PC방) 경로를 통제하지 못함.</li>
+              <li><strong>노하드 PC방 200석 경고</strong>: 200석 동시 부팅(100MiB/30초 가정)은 약 <strong>5.59Gbps</strong> 피크 발생. 기존 PC방 코어·PXE/DHCP·스토리지 경로는 절대 새 1G 장비에 태우지 말 것!</li>
+              <li><strong>F2 + F10 이중 방화벽(무변환) 설계</strong>: 10층 F10은 NAT를 끄고 상태 검사만 수행해 3중 NAT를 피하면서 <strong>6곳 총 30방향 차단</strong>(A~C 6 + D하단 6 + 층간 18)을 실증. 장비 조회가 369,960~393,590원.</li>
+              <li><strong>3분 원복 목표 현실화</strong>: A~C 1개 매장 원복 목표는 180초이나, <strong>D선(10층 3곳 동시 영향)</strong>은 별도 동시 중단창·사전 리허설 필수.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="subcard-head">
+              <strong>2부 · 병원 서버·백업·AI 경계 핵심</strong>
+              <span class="badge b-green">part2-codex.md</span>
+            </div>
+            <ul>
+              <li><strong>복원 시험 지상주의</strong>: 과거 외장하드 유일본은 즉시 봉인! 새 매체에 백업 후 <strong>격리 PC에서 차트+사진 동시 복원 성공</strong> 전까지 백업 '미확인' 판정.</li>
+              <li><strong>클라우드 백업의 숨은 공백</strong>: 스마트닥터 공식 네이버 IDC 백업은 <strong>주 3회</strong>(금~월 72시간 공백)이므로, 1일 RPO를 원하면 매일 오프라인 순환과 병행 필수. <strong>사진 폴더 포함 여부</strong> 서면 확인!</li>
+              <li><strong>최신 법령 정밀 반영</strong>: <strong>2026년 12월 10일 시행 의료법 시행규칙 제16조</strong>(EMR 기재·수정뿐 아니라 <strong>열람 접속기록 별도 보관</strong>) + KHCERT(02-6360-6500, 24시간) 즉시 통지 절차.</li>
+              <li><strong>비용별 3단계 장비안</strong>: 0원 즉시 → 최소 <strong>481,990원</strong>(외장 2TB×2 + 라우터 + 잠금함) → 완성형 <strong>922,190원</strong>(+외장 1개 + 16포트 관리형 스위치 + UPS). 단독 회선(LG 오피스넷 100M <strong>월 30,800원</strong>) 1년 기본료 = 연 1.23시간 휴진 손실!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLAUDE -->
+      <div class="ai-pane" id="ai-claude">
+        <div class="grid-2">
+          <div class="subcard">
+            <div class="subcard-head">
+              <strong>1부 · 약관·법·거버넌스·협상 핵심</strong>
+              <span class="badge b-amber">report-claude.md</span>
+            </div>
+            <ul>
+              <li><strong>약관·법적 냉정 진단</strong>: LG U+ PC방넷 타인 사용 금지 및 <strong>전기통신사업법 제30조(제97조 3년/1억 원)</strong> 소지는 어떤 장비를 달아도 남음. 특히 <strong>타 매장에게 인터넷 사용료를 받으면 '재판매' 가중 요소</strong>이므로 비용 정산 명목 주의!</li>
+              <li><strong>공인 IP '연좌제' 리스크</strong>: 타 매장 토렌트·좀비PC·범죄 게시물·환자정보 유출 시 수사·저작권·차단이 <strong>얍PC 명의</strong>로 직행. <strong>NAT 세션 로그 3~6개월 보관</strong> + 타 사업장 금지행위 서면 합의 필수.</li>
+              <li><strong>게임사 가맹 IP 5분 교차검증</strong>: 말만 믿지 말고 ① 매장별 공인 IP 채집 → ② 넥슨·라이엇 사업자 페이지 등록 범위 대조 → ③ 비의료 매장(카페/미용실) PC에서 <strong>롤 클라이언트 우측 상단 PC방 보상 마크 없음</strong> 캡처!</li>
+              <li><strong>RACI &amp; TCO</strong>: 200석 PC방 하루 장애 손실(추정 200~350만 원) 1번 = 전 사업장 1년치 회선 분리 비용. 장비 주인·책임은 건물 관리 측이 맡아 노석인 님의 부담 해소.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="subcard-head">
+              <strong>2부 · 의료법·개인정보보호법·AI 전략 핵심</strong>
+              <span class="badge b-amber">part2-claude.md</span>
+            </div>
+            <ul>
+              <li><strong>법적 오해 정정</strong>: 의원에 망분리는 법정 의무 아님(일평균 100만 명 이상만). 진짜 위협은 <strong>접근통제·백신·접속기록 2년·암호화·백업 미흡 + "월 3~6만 원이면 분리 가능했는데 방치"라는 중과실 정황</strong>(징벌적 배상 5배·과징금 매출 3% 이하).</li>
+              <li><strong>랜섬웨어 실전 TOP 5</strong>: ① 직원 PC 피싱/카톡/불법SW(최상) ② 원격접속·RDP 노출(상) ③ Windows 10 지원종료(2025.10)·미패치(상) ④ 공유망 측면 유입(중, AP모드면 상) ⑤ 상시 연결 외장하드(피해 극대화).</li>
+              <li><strong>AI 레드라인 6개</strong>: 서버 상시 관리자 실행 금지 · DB 직접 접근 금지 · 자동 차단/종료 금지 · <strong>환자정보 외부 AI 입력 금지</strong>(제3자 제공/국외이전 위반) · 전능아이티 미통보 설치 금지.</li>
+              <li><strong>현실적 목표</strong>: "절대 안 걸린다"가 아니라 <strong>"감염돼도 48시간 내 진료 재개 + 유출 여부를 로그로 입증"</strong>!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- GEMINI -->
+      <div class="ai-pane" id="ai-gemini">
+        <div class="grid-2">
+          <div class="subcard">
+            <div class="subcard-head">
+              <strong>1부 · 실구매 장비·무중단 설치 핵심</strong>
+              <span class="badge b-blue">report-gemini.md</span>
+            </div>
+            <ul>
+              <li><strong>배선 0m 포트 매칭의 마법</strong>: 2층 분기선 4개(A/B/C/D) + 10층 3분기 구조가 <strong>UniFi UCG-Ultra(LAN 4포트, ~23만) + USW-Flex-Mini(5포트, ~7.5만) = 총 ~30.5만 원</strong> 또는 <strong>TP-Link ER605 v2(~8만) + TL-SG2008(~13만) = 총 ~21만 원</strong>에 정확히 맞음!</li>
+              <li><strong>단일 UI + 1Gbps IDS/IPS</strong>: UniFi 2단 조합은 별도 컨트롤러 없이 앱/웹 한 화면에서 2층·10층 6개 구역의 실시간 트래픽·침입탐지(IDS/IPS)·QoS를 제어.</li>
+              <li><strong>4단계 무중단 설치 프로토콜</strong>: 사전 실사·라벨링 → 책상 위 2단 오프라인 모의 세팅(노트북 2대 ping 차단 검증) → 일요일 새벽(병원 휴진·PC방 저피크) 비의료 매장 1포트 파일럿 → 30초 물리 원복 매뉴얼.</li>
+              <li><strong>0순위 긴급 하드닝</strong>: 10층 공용 공유기 DNS 변조(낯선 해외 IP 수동 입력 여부) 및 무선 Wi-Fi OFF 즉시 점검!</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="subcard-head">
+              <strong>2부 · 병원 패키지·AI 도구 4종·DNS 보안 핵심</strong>
+              <span class="badge b-blue">part2-gemini.md</span>
+            </div>
+            <ul>
+              <li><strong>초강력 0원 DNS 방어선</strong>: 공유기 DNS를 <strong>Quad9(<code>9.9.9.9</code>)</strong> / <strong>Cloudflare(<code>1.1.1.2</code>)</strong> 또는 <strong>Cloudflare Zero Trust Free(50명 영구 무료)</strong>로 설정 시 랜섬웨어 C2·신규 의심 도메인(NRD) 5분 만에 차단 + 24시간 로그 확인!</li>
+              <li><strong>AI 자동화 도구 4종 실전 설계</strong>: PowerShell 기반 ① 서버 하드닝(ASR 감사→차단·방화벽) ② DB 백업(<code>sqlcmd</code>/<code>gbak</code>) 4중 무결성 검증 &amp; 텔레그램 매일 보고 ③ 카나리아 미끼 파일 감시 ④ 금요일 17시 원내 10대 PC 신호등(🟢🟡🔴) 주간 건강검진기.</li>
+              <li><strong>한국 기업용 백신 11대 시세</strong>: 개인용 무료 백신은 불법 라이선스! <strong>안랩 V3 Office Security</strong>(연 ~29~32만, 스마트닥터 호환 최상) 또는 <strong>Bitdefender GravityZone</strong>(연 ~27~36만, 월 ~2.5만 수준).</li>
+              <li><strong>최적 실속 완성팩(B안, 87.8점)</strong>: 초기 ~41~47만 원(UCG-Ultra + 에어갭 HDD 추가·잠금함) + 월 4.4~6.9만 원(오피스넷 500M + 선택 V3).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 4: 케이스타의원 스마트닥터 EMR & AI 보안 해법         -->
+  <!-- ========================================================= -->
+  <div class="panel" id="tab-hospital">
+    <div class="panel-divider">4. 케이스타의원 (스마트닥터 EMR · 서버 PC · 외장하드) &amp; AI 보안 프로그램 심층 해법</div>
+
+    <div class="card">
+      <h2>🤖 "AI가 보안 프로그램을 직접 만든다" — 3AI 최종 경계선</h2>
+      <div class="grid-2">
+        <div class="subcard" style="border-top:4px solid #dc2626;">
+          <h3 style="margin-top:0;color:#dc2626;">❌ 절대 AI 자작으로 대체하면 안 되는 영역</h3>
+          <ul>
+            <li><strong>자체 백신 / 안티랜섬웨어 / 커널 필터</strong>: Windows 커널 드라이버 서명(WHQL) 불가, 매일 쏟아지는 신종 시그니처 대응 불가.</li>
+            <li><strong>자동 프로세스 종료 · 파일 쓰기 차단기</strong>: 스마트닥터 MS-SQL(<code>.mdf/.ldf</code>) 정상 대량 쓰기를 오탐해 <strong>진료 중 DB 손상·마비</strong> + <strong>전능아이티 유지보수 면책 사유</strong>.</li>
+            <li><strong>자체 암호화 · 방화벽 드라이버</strong>: 키 분실·버그 시 스스로 랜섬웨어가 됨. 개인정보보호법 제7·9조 증빙 불가.</li>
+            <li><strong>서버 PC 자동 네트워크 단절(Kill-switch)</strong>: 월말 청구·사진 일괄 반입 오탐 시 진료 마비.</li>
+            <li><strong>환자정보 외부 클라우드 AI 입력</strong>: 차트·주민번호·원본 로그를 외부 AI에 넣으면 개인정보 제3자 제공·국외이전 위반 소지!</li>
+          </ul>
+        </div>
+        <div class="subcard" style="border-top:4px solid #16a34a;">
+          <h3 style="margin-top:0;color:#15803d;">✅ AI로 만들어 0원으로 극대화할 '안전 보조 도구 4종'</h3>
+          <ul>
+            <li><strong>① 원내 11대 주간/월간 보안 건강검진기 (읽기 전용)</strong><br>
+              <span style="font-size:12px;color:var(--muted-foreground,#475569);">상시 원격툴(TeamViewer·AnyDesk), 윈도우 패치 누락, 백신 꺼짐, 방화벽 해제, 최근 7일 비인가 USB 이력을 자동 취합 → 신호등 HTML 보고서 (자율점검 증빙!).</span></li>
+            <li><strong>② 스마트닥터 백업 무결성 &amp; 외장하드 미분리 경보 봇</strong><br>
+              <span style="font-size:12px;color:var(--muted-foreground,#475569);">매일 밤 백업 생성·용량 급변(±20%)·SHA-256 검증 후 원장님 알림(환자정보 미포함). 백업 완료 10분 뒤에도 외장하드가 꽂혀 있으면 "즉시 분리하세요" 경보!</span></li>
+            <li><strong>③ 이상 로그인·접근 실시간 경보 (이벤트 4625 / SQL 18456)</strong><br>
+              <span style="font-size:12px;color:var(--muted-foreground,#475569);">RDP/SMB/SQL 인증 실패 급증, 새 관리자 계정 생성(4720), 로그 삭제(1102) 발생 시 1분 내 알림.</span></li>
+            <li><strong>④ 카나리아(미끼) 파일 조기 경보 + OS 공식 기능 하드닝 스크립트</strong><br>
+              <span style="font-size:12px;color:var(--muted-foreground,#475569);">더미 문서 변조 감지 시 즉시 경보 + 접속 SMB 세션 로그 저장(차단은 사람이 랜선 분리). Windows Defender ASR(1~2주 감사모드 후 전환)·방화벽 화이트리스트(10대 고정 IP &amp; DB 포트만 허용) 초안 생성.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💾 스마트닥터 전용 서버 PC + 외장하드 백업 혁신 (3-2-1-1-0 원칙)</h2>
+      <div class="callout c-red">
+        <div class="callout-title">⚠ 현재 '외장 HDD 1개' 방식의 2대 시한폭탄</div>
+        ① 서버에 상시 꽂혀 있거나 잠복기 중 백업하러 꽂는 순간 <strong>원본 DB와 과거 외장하드가 동시에 암호화</strong>됩니다.<br>
+        ② 실행 중인 MS-SQL(<code>.mdf/.ldf</code>)을 단순 복사하면 <strong>깨진 파일(복구 불가)</strong>이 쌓입니다. 전능아이티 공식 백업 또는 SQL 네이티브 백업(<code>BACKUP DATABASE</code>)으로 생성하고, <strong>격리 PC에서 차트 + 환자 사진이 함께 열리는지 복원 시험</strong>을 통과해야 진짜 백업입니다!
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>백업 방식</th>
+              <th>구성 및 비용 (KRW)</th>
+              <th>랜섬웨어 생존력</th>
+              <th>핵심 장단점 및 실무 주의사항</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hl-row">
+              <td><strong>① 에어갭 외장 HDD 2~3개 교대</strong><br><span class="badge b-green">즉시 1순위</span></td>
+              <td>2TB 외장 HDD 2~3개 + 잠금 보관함<br><strong>약 35~58만 원</strong> (월 0원)</td>
+              <td><strong>상~최상</strong><br>(물리 분리 철저 시)</td>
+              <td>• A(월/목)·B(화/금) 교대 + C(주말 원장 자택/별도 금고 오프사이트)<br>• <strong>BitLocker To Go 암호화</strong> 필수(분실 시 개인정보 유출 방지)<br>• 단점: 사람이 빼고 꽂는 습관 누락 위험 → <strong>AI 미분리 알림 봇</strong>으로 보완!</td>
+            </tr>
+            <tr>
+              <td><strong>② 시놀로지 NAS 불변 스냅샷 (WORM)</strong><br><span class="badge b-blue">중기 표준</span></td>
+              <td>DS224+/DS225+ + 4TB CMR×2 + UPS<br><strong>약 80~115만 원</strong> (전기료 월 ~2천)</td>
+              <td><strong>최상</strong><br>(14~30일 삭제 불가)</td>
+              <td>• 매일 무인 자동 백업 + 관리자 탈취해도 보호기간 내 암호화·삭제 원천 불가<br>• <strong>철칙</strong>: 윈도우 <code>Z:\</code> 드라이브 상시 매핑 절대 금지! NAS가 서버에서 Pull 수집</td>
+            </tr>
+            <tr>
+              <td><strong>③ 스마트닥터 공식 클라우드 백업</strong><br><span class="badge b-purple">원외 소산</span></td>
+              <td>전능아이티 네이버 IDC 자동 백업<br><strong>월정액 별도 견적</strong> (1588-7361)</td>
+              <td><strong>최상</strong><br>(화재·도난·건물 전손 방어)</td>
+              <td>• 공인 IDC 외부 소산 증빙 최상<br>• <strong>필수 확인</strong>: 공식 안내가 <strong>주 3회</strong>(금~월 72시간 공백)이므로 매일 오프라인 백업과 병행 + <strong>환자 사진/스캔 포함 여부</strong> 계약서 명시!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🏥 병원 보안 예산별 패키지 3안 비교 &amp; 방어력 점수</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>패키지</th>
+              <th>초기 비용 / 월 유지비</th>
+              <th>핵심 구성</th>
+              <th>종합 방어력</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>현재 상태</strong></td>
+              <td>0원 / 월 0원</td>
+              <td>PC방·10층 공용망 + 가정용 공유기 + 외장 HDD 1개</td>
+              <td><span class="badge b-red">19점 · 매우 위험</span></td>
+            </tr>
+            <tr>
+              <td><strong>A안 · 응급 0원~10만 팩</strong><br>(오늘 당장)</td>
+              <td><strong>0~10만 원</strong> / 월 0원</td>
+              <td>외장 HDD 즉시 분리·BitLocker·잠금함 + 공유기 하드닝·게스트 Wi-Fi + 무료 DNS(Quad9/Cloudflare) + 원격툴 정리 + Windows Defender/ASR + AI 도구 4종</td>
+              <td><span class="badge b-amber">65점 · 임시 응급</span></td>
+            </tr>
+            <tr class="hl-row">
+              <td><strong>B안 · 실속 완성팩 ★3AI 추천</strong><br>(1~3개월)</td>
+              <td><strong>약 45~75만 원</strong><br>+ <strong>월 3.1~7만 원</strong></td>
+              <td><strong>기업용 오피스넷 단독 개통(100M 3.1만 / 500M 4.4만)</strong> + 병원 소유 보안 라우터(UCG-Ultra ~23만) VLAN 분리 + <strong>에어갭 외장 HDD 2~3개 교대</strong> + Cloudflare Zero Trust(무료) + AI 관제 4종 + <em>(선택: V3 Office 11대 월 ~2.5만)</em> + UPS</td>
+              <td><span class="badge b-green">88점 · 가성비 최강</span></td>
+            </tr>
+            <tr>
+              <td><strong>C안 · 병원 표준 완성팩</strong><br>(3~12개월)</td>
+              <td><strong>약 100~200만 원</strong><br>+ <strong>월 10~15만 원대</strong></td>
+              <td>단독 오피스넷 + <strong>소형 UTM 임대 관제</strong>(엑스게이트/안랩/FortiGate 40F 월 4~6만) + <strong>시놀로지 WORM 불변 NAS</strong> + <strong>스마트닥터 네이버 IDC 클라우드</strong> + 기업용 백신/EDR + AI 관제</td>
+              <td><span class="badge b-blue">97점 · 의료기관 표준</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Visual Defense Score Bars -->
+      <div style="margin-top:14px;">
+        <div class="bar-row">
+          <div class="bar-head"><span>현재 상태 (PC방·10층 공유 + 외장하드 1개)</span><span style="color:#dc2626;">19 / 100</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:19%;background:#dc2626;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>A안 · 0~10만 원 오늘 즉시 응급팩 (외장하드 분리 + OS/DNS/AI 관제)</span><span style="color:#d97706;">65 / 100</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:65%;background:#f59e0b;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>B안 · 실속 완성팩 (단독 오피스넷 + UCG-Ultra + 에어갭 HDD + AI 관제 + V3) ★추천</span><span style="color:#15803d;">88 / 100</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%;background:#16a34a;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>C안 · 병원 표준 완성팩 (단독 오피스넷 + UTM 관제 + WORM NAS + 네이버 IDC)</span><span style="color:#2563eb;">97 / 100</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:97%;background:#2563eb;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 5: 장비·예산·약관 비교 & 노석인 님 협상 가이드        -->
+  <!-- ========================================================= -->
+  <div class="panel" id="tab-budget">
+    <div class="panel-divider">5. 1부 장비·예산 비교, 약관·법령 정리 및 노석인 님 협상 스크립트</div>
+
+    <div class="card">
+      <h2>🛒 1부 건물 공유 유지 구간 — 2층+10층 2단 격리 장비 후보 비교 (2026년 KRW)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>후보 조합</th>
+              <th>2층 + 10층 장비 구성</th>
+              <th>장비 예상가</th>
+              <th>10층 격리</th>
+              <th>PC방 보호 &amp; QoS</th>
+              <th>UI/관리성 &amp; 추천</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>① 석인안 (비추천)</strong></td>
+              <td>2층 L2 관리형 스위치 1대 (10층 미교체)</td>
+              <td>5~20만 원</td>
+              <td>❌ 0%</td>
+              <td>❌ 업링크 무방비</td>
+              <td>★☆☆☆☆ (절대 단독 사용 금지)</td>
+            </tr>
+            <tr>
+              <td><strong>② 20만 예산 최선</strong><br>TP-Link Omada 2단</td>
+              <td>2층: <code>ER605 v2</code> (~8만)<br>10층: <code>TL-SG2008</code> (~13만)</td>
+              <td><strong>약 21만 원</strong><br>(+시공 별도)</td>
+              <td>✅ 완전 격리</td>
+              <td>✅ L3 ACL + QoS</td>
+              <td>★★★★☆ (노석인 님 예산 내 2단 달성)</td>
+            </tr>
+            <tr class="hl-row">
+              <td><strong>③ 최강 UI·IPS ★추천</strong><br>UniFi 2단 조합</td>
+              <td>2층: <code>UCG-Ultra</code> (~23만)<br>10층: <code>USW-Flex-Mini</code> (~7.5만)</td>
+              <td><strong>약 30.5만 원</strong><br>(+기사 1회 ~20~35만)</td>
+              <td>✅ 완전 격리</td>
+              <td>✅ 최상 (1G IDS/IPS + 통합 앱)</td>
+              <td><strong>★★★★★</strong> (포트 4+4 완벽 일치 · 비전문가 최상)</td>
+            </tr>
+            <tr>
+              <td><strong>④ 이중 L3 방화벽</strong><br>Codex 엄격안</td>
+              <td>2층 F2 + 10층 F10 (NAT OFF)<br><code>MikroTik L009UiGS-RM</code> ×2</td>
+              <td><strong>약 37만 원</strong><br>(Omada 3대 ~39.4만)</td>
+              <td>✅ 10층 자체 차단</td>
+              <td>✅ 30방향 엄격 통제</td>
+              <td>★★★☆☆ (네트워크 전문가 세팅 필수)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted-foreground,#64748b);margin-top:6px;">
+        ※ <strong>단일 공인 IP NAT 통합 vs 고정 공인 IP 유지</strong>: 대부분 매장(카페·미용실·에스퀸)은 단일 공인 IP NAT로 충분합니다. 단, <strong>지하 1층 관리실(구형 CCTV 외부 접속)</strong>이나 <strong>의원/약국(특수 VPN·IP 화이트리스트)</strong> 중 고정 공인 IP가 꼭 필요한 곳만 2층 방화벽 WAN에 보조 IP를 올려 <strong>1:1 NAT</strong>로 예외 처리하세요.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>⚖️ 반드시 알아야 할 약관 · 법령 · IP 연좌제 핵심 요약</h2>
+      <div class="grid-3">
+        <div class="subcard">
+          <div class="subcard-head"><strong>통신사 약관 &amp; 전기통신사업법</strong><span class="badge b-red">공유 한계</span></div>
+          <p style="font-size:12.5px;">LG U+ PC방넷은 계약자 영업장용입니다. 타 사업장 공유는 약관상 타인 사용 및 <strong>전기통신사업법 제30조(타인 통신용 제공 금지)</strong> 소지가 남습니다. <strong>타 매장에게 인터넷 사용료를 받으면 '재판매' 가중 요소</strong>가 되므로 피해야 합니다.</p>
+        </div>
+        <div class="subcard">
+          <div class="subcard-head"><strong>공인 IP '연좌제' 위험</strong><span class="badge b-amber">로그 필수</span></div>
+          <p style="font-size:12.5px;">어느 매장에서든 토렌트·저작권·좀비PC·범죄 글이 나가면 경찰·통신사·게임사 제재가 <strong>2층 얍PC 명의</strong>로 직행합니다. 공유 기간 중에는 반드시 <strong>NAT 접속 로그 3~6개월 보관 + 금지행위 서면 합의</strong>가 필요합니다.</p>
+        </div>
+        <div class="subcard">
+          <div class="subcard-head"><strong>의료법 · 개인정보보호법</strong><span class="badge b-purple">의원·약국</span></div>
+          <p style="font-size:12.5px;">유출 시 <strong>72시간 내 통지·신고</strong> + 의료법 <strong>진료정보 침해사고(KHCERT 02-6360-6500)</strong> 별도 즉시 통지! 과징금(매출 3% 이하, 2026.9 개정 반복·중대 최대 10%) 및 <strong>2026.12.10 시행 의료법 시행규칙(EMR 열람 접속기록 보관)</strong> 대비 필수.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💬 노석인 님과 원만하게 합의하는 설득 스크립트 ("부정하지 않고 업그레이드")</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-size:12.5px;color:var(--muted-foreground,#475569);">노석인 님의 현실적 우려를 존중하면서 2단 L3 격리 + 의원·약국 1순위 독립으로 자연스럽게 합의하는 문구입니다.</span>
+        <button class="copy-btn" onclick="copyText('seokinScript', this)">문구 복사</button>
+      </div>
+      <div class="script-box" id="seokinScript">석인 님, 회신과 의견 정말 감사합니다. 말씀대로 LG 임대 장비에 포트 작업을 요청하면 계약 문제가 드러날 수 있고 장비 교체 부담도 크니, LG 장비는 건드리지 않고 아래에 자체 장비를 달아 해결하자는 방향이 정확합니다.
+
+다만 실제 배선을 전체적으로 확인해 보니 딱 두 가지 보완할 점이 나왔습니다.
+1) 10층 단독선 끝에 공용 공유기가 하나 더 있어서, 거기서 10층 케이스타의원(병원)·11층 에스퀸·지하1층 관리실이 다시 한 망으로 묶여 있었습니다. 2층에만 스위치를 달면 10층 아래 세 곳은 전혀 분리가 안 됩니다.
+2) 20만 원대 L2 관리형 스위치는 매장끼리만 막아주고, 매장에서 2층 PC방 노하드 서버 쪽으로 올라가는 길은 열려 있습니다.
+
+그래서 비슷한 예산대(장비 약 21~31만 원)로 2층에는 L2 스위치 대신 'L3 방화벽 라우터'를 두고 4가닥을 모아 LG 스위치 포트 1개만 쓰겠습니다. 그리고 10층 공용 공유기 자리에 작은 VLAN 스위치를 두면 추가 랜선 공사 없이 6개 구역과 PC방 사이가 양방향으로 완벽히 차단됩니다.
+
+특히 PC방 200석 본선은 새 방화벽 바깥에 그대로 두기 때문에, 새 장비에 문제가 생겨도 타 매장만 끊기고 PC방 영업에는 전혀 영향이 없습니다. 설정은 말씀대로 AI로 초안을 잡되, 영업에 지장 없도록 전문가 1회 검수와 새벽 작업으로 안전하게 진행하고, 장비·시공비와 관리는 건물 측에서 맡겠습니다.
+
+아울러 병원·약국 환자정보가 PC방 명의 회선을 거치는 건 양쪽 모두에게 큰 부담이므로, 단기 격리 후 1~3개월 안에 케이스타의원과 케이약국부터 별도 기업용 인터넷으로 독립시켜 사장님 회선 부담과 리스크를 크게 덜어드리겠습니다. 그 전에 5분만 시간 내주셔서 게임사 가맹 IP 분리 여부만 같이 캡처로 증빙 남겨두면 좋겠습니다!</div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 6: 오늘 당장 실행 체크리스트 & 비상 대응 카드          -->
+  <!-- ========================================================= -->
+  <div class="panel" id="tab-checklist">
+    <div class="panel-divider">6. 오늘 당장 실행 체크리스트 · 전능아이티 질의 · 비상 대응 카드</div>
+
+    <div class="card">
+      <h2>✅ 오늘 당장 0원으로 실행할 긴급 체크리스트 (클릭해 체크)</h2>
+      <div class="chk-progress">
+        <div>
+          <strong id="chkCountText">0 / 10 완료</strong>
+          <div style="font-size:12px;color:var(--muted-foreground,#64748b);">1~4번은 오늘 바로 실행하면 폐업급 사고 확률이 가장 크게 줄어듭니다.</div>
+        </div>
+        <div style="width:180px;">
+          <div class="bar-track"><div class="bar-fill" id="chkBar" style="width:0%;background:#16a34a;"></div></div>
+        </div>
+      </div>
+
+      <label class="chk-item"><input type="checkbox" onchange="updateChk()"><div><div class="chk-text"><strong>[0순위 · 병원]</strong> 과거 자료 외장 HDD를 지금 즉시 서버에서 물리 분리·봉인 후 잠금 보관함에 보관</div><div class="chk-meta">유일본을 포맷하거나 감염 의심 PC에 꽂지 말 것! 백업할 때만 연결 후 즉시 분리.</div></div></label>
+      <label class="chk-item"><input type="checkbox" onchange="updateChk()"><div><div class="chk-text"><strong>[0순위 · 10층]</strong> 10층 공용 공유기 관리자 비번 변경 + WAN 원격관리 OFF + DNS 변조 확인 + Wi-Fi OFF</div><div class="chk-meta">DNS에 낯선 해외 IP가 수동 입력돼 있으면 즉시 공장초기화! <code>1.1.1.2</code> 또는 <code>9.9.9.9</code>로 고정.</div></div></label>
+      <label class="chk-item"><input type="checkbox" onchange="updateChk()"><div><div class="chk-text"><strong>[1순위 · 병원]</strong> 10층 케이스타의원 내부 공유기가 AP(허브) 모드가 아닌 정상 WAN+NAT 모드인지 확인</div><div class="chk-meta">병원 PC에서 <code>ipconfig</code> 실행 + 공유기 뒷면 선이 WAN 포트에 꽂혔는지 확인. AP 모드면 에스퀸·관리실에 전면 노출 상태!</div></div></label>
+      <label class="chk-item"><input type="checkbox" onchange="updateChk()"><div><div class="chk-text"><strong>[1순위 · 병원]</strong> 병원 공유기 원격관리·UPnP·DMZ·불필요 포트포워딩 OFF + 환자용 게스트 Wi-Fi(내부차단 ON) 분리</div><div class="chk-meta">원내 11대 PC에서 상시 실행 원격툴(TeamViewer·AnyDesk 등)과 RDP(3389) 전부 해제.</div></div></label>
+      <label class="chk-item"><input type="checkbox" onchange="updateChk()"><div><div class="chk-text"><strong>[1순위 · 병원]</strong> 스마트닥터 전용 서버 PC에서 웹서핑·이메일·카카오톡·USB 사용 전면 금지 공지</div><div class="chk-meta">직원 PC 10대는 윈도우 '표준 사용자' 계정 전환 + 스마트닥터 개인별 ID 발급(공용 ID 폐지).</div></div></label>
+      <label class="chk-item"><input type="checkbox" onchange="updateChk()"><div><div class="chk-text"><strong>[2순위 · 전체]</strong> 1층 3곳(곤트란·초에헤어·케이약국) + 10층 공용 공유기 WAN IP·서브넷·게이트웨이 사진 채집</div><div class="chk-meta">고정 공인 IP 필수 사유(CCTV·VAN·EMR VPN) 함께 조사 + 원복용 스티커 부착.</div></div></label>
+      <label class="chk-item"><input type="checkbox" onchange="updateChk()"><div><div class="chk-text"><strong>[2순위 · PC방]</strong> 노석인 님과 게임사(넥슨·라이엇) 가맹 IP 등록 범위 대조 + 비의료 매장 PC 롤 마크 없음 5분 실증</div><div class="chk-meta">병원·약국 PC에는 게임 설치 금지! 카페/미용실·관리실 PC 1대 검증으로 충분.</div></div></label>
+      <label class="chk-item"><input type="checkbox" onchange="updateChk()"><div><div class="chk-text"><strong>[2순위 · 관리실]</strong> 지하 1층 관리실 CCTV 녹화기(NVR/DVR) 기본 비밀번호 변경 및 펌웨어 확인</div><div class="chk-meta">기본 비번 CCTV는 봇넷 감염 후 10층 LAN에서 병원 공유기를 공격하는 1순위 숙주.</div></div></label>
+      <label class="chk-item"><input type="checkbox" onchange="updateChk()"><div><div class="chk-text"><strong>[3순위 · 병원]</strong> 전능아이티(스마트닥터)에 아래 서면 질의 발송 + 격리 PC 차트·사진 동시 복원 시험 일정 잡기</div><div class="chk-meta">실제 DB/사진 저장 경로, 클라우드 백업 사진 포함 범위, 백신 예외 경로, 2026.12 열람접속기록 확인.</div></div></label>
+      <label class="chk-item"><input type="checkbox" onchange="updateChk()"><div><div class="chk-text"><strong>[3순위 · 독립]</strong> 통신 3사(KT·SKB·LG) 10층 케이스타의원·1층 케이약국 단독 기업 인터넷(오피스넷 100M~500M) 견적·인입 실사 요청</div><div class="chk-meta">무료 현장 실사로 건물 MDF → 10층 단독 배선 가능 여부 먼저 확인!</div></div></label>
+    </div>
+
+    <div class="card">
+      <h2>📩 전능아이티(스마트닥터) 서면 확인 질의서 (복사해서 메일/문의 발송)</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-size:12.5px;color:var(--muted-foreground,#475569);">서버 방화벽·백신·백업·법적 증빙을 충돌 없이 적용하기 위해 반드시 서면 회신을 받아두세요.</span>
+        <button class="copy-btn" onclick="copyText('emrMail', this)">질의서 복사</button>
+      </div>
+      <div class="script-box" id="emrMail">제목: [케이스타의원] 스마트닥터 서버 보안 강화·백업·접속기록 관련 기술 확인 요청
+
+안녕하세요, 케이스타의원입니다. 원내 랜섬웨어·개인정보 보호 조치를 안전하게 적용하기 위해 아래 7가지 사항을 서면으로 확인 부탁드립니다.
+
+1. 현재 설치된 스마트닥터 서버의 Windows / SQL 에디션과 지원 종료 여부, 표준 사용자 계정 실행 가능 여부
+2. 원내 PC가 서버에 접속할 때 꼭 필요한 프로토콜·포트 목록(SQL 포트, 파일 공유 SMB 445 필요 여부 등) 및 외부 필수 접속 주소
+3. 환자 사진·스캔·동의서 파일의 저장 위치(DB 내부 vs 별도 폴더)와 DB-사진 동시 시점 공식 백업·복원 절차
+4. 공식 네이버 IDC 클라우드 백업(주 3회) 도입 시 환자 사진·첨부파일 포함 여부, 월 비용, 복구 소요시간 및 주말 대응 여부
+5. 백신(Windows Defender ASR / 기업용 백신) 적용 시 DB 손상 방지를 위한 권장 검사 제외 경로
+6. 개인정보보호법 및 2026년 12월 시행 의료법 시행규칙 제16조에 따른 EMR 기재·수정·열람 접속기록의 별도 보관 기간(2년 이상) 및 월간 점검용 내보내기 기능
+7. 원격 유지보수 시 상시 대기 없이 '원내 요청 시 1회성 승인' 방식 지원 여부 및 개인정보 처리위탁 계약서(안전조치 조항) 확인</div>
+    </div>
+
+    <div class="card" style="border-left:4px solid #dc2626;">
+      <h2>🚨 랜섬웨어 의심 발생 시 첫 1시간 비상 대응 카드 (접수대·서버실 부착용)</h2>
+      <ol>
+        <li><strong>즉시 랜선 뽑기 &amp; Wi-Fi 끄기</strong> — 감염 의심 PC와 서버의 네트워크를 분리합니다. <strong>전원은 끄지 마세요</strong>(메모리·포렌식 증거 보존). <strong>외장 HDD는 절대 꽂지 마세요!</strong></li>
+        <li><strong>화면 촬영 &amp; 즉시 보고</strong> — 랜섬 노트·시각을 휴대폰으로 촬영하고 원장·실장·전산 담당자에게 알립니다.</li>
+        <li><strong>협박범 연락·송금 절대 금지</strong> — 복구 보장이 없으며 재공격 표적이 됩니다.</li>
+        <li><strong>긴급 신고·지원 연락처 (이중 신고 체크!)</strong>:
+          <ul>
+            <li><strong>보건복지부 진료정보침해대응센터(KHCERT)</strong>: <strong><code>02-6360-6500</code> (24시간)</strong> — 의료법 제23조의3 즉시 통지</li>
+            <li><strong>KISA 보호나라 랜섬웨어 대응</strong>: <strong><code>118</code></strong> — 개인정보보호법 제34조(72시간 내 통지·신고 검토)</li>
+            <li><strong>전능아이티 스마트닥터 고객센터</strong>: <code>1588-7361</code> / 경찰청 사이버범죄 신고(ECRM)</li>
+          </ul>
+        </li>
+        <li><strong>수기 진료 전환 &amp; 깨끗한 매체로만 복구</strong> — 원인 제거·OS 재설치 후, 사전에 물리 분리 보관했던 깨끗한 외장 HDD/불변 백업에서만 복원합니다.</li>
+      </ol>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function openTab(id, btn) {
+    var root = document.getElementById('appRoot');
+    if (root.classList.contains('show-all')) {
+      root.classList.remove('show-all');
+      document.getElementById('toggleAllBtn').textContent = '전체 펼쳐보기 / 인쇄용';
+    }
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+    document.getElementById(id).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function openAi(id, btn) {
+    document.querySelectorAll('.ai-pane').forEach(function(p){ p.classList.remove('active'); });
+    document.querySelectorAll('.ai-tab').forEach(function(b){ b.classList.remove('active'); });
+    document.getElementById(id).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function toggleAllMode() {
+    var root = document.getElementById('appRoot');
+    var btn = document.getElementById('toggleAllBtn');
+    root.classList.toggle('show-all');
+    if (root.classList.contains('show-all')) {
+      btn.textContent = '탭 모드로 돌아가기';
+    } else {
+      btn.textContent = '전체 펼쳐보기 / 인쇄용';
+    }
+  }
+
+  function updateChk() {
+    var items = document.querySelectorAll('.chk-item');
+    var done = 0;
+    items.forEach(function(el){
+      var cb = el.querySelector('input[type="checkbox"]');
+      if (cb.checked) { el.classList.add('done'); done++; }
+      else { el.classList.remove('done'); }
+    });
+    var pct = Math.round((done / items.length) * 100);
+    document.getElementById('chkCountText').textContent = done + ' / ' + items.length + ' 완료 (' + pct + '%)';
+    document.getElementById('chkBar').style.width = pct + '%';
+  }
+
+  function copyText(elId, btn) {
+    var text = document.getElementById(elId).innerText;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){
+        var orig = btn.textContent;
+        btn.textContent = '복사 완료!';
+        setTimeout(function(){ btn.textContent = orig; }, 1600);
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      var orig = btn.textContent;
+      btn.textContent = '복사 완료!';
+      setTimeout(function(){ btn.textContent = orig; }, 1600);
+    }
+  }
+</script>
+</body>
+</html>
