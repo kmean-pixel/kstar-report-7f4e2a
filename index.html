@@ -463,6 +463,112 @@
   .tl-tag { font-size: 11px; font-weight: 800; color: var(--muted-foreground, #64748b); }
   .tl-title { font-size: 14px; font-weight: 800; margin: 2px 0 6px 0; }
   .tl-step ul { margin: 0; padding-left: 17px; font-size: 12.5px; }
+
+  /* Share Settings Panel */
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .share-btn {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.15s;
+  }
+  .share-btn:hover { opacity: 0.9; }
+  .share-drawer {
+    display: none;
+    margin-top: 14px;
+    padding: 16px;
+    background: var(--background, #ffffff);
+    border: 1.5px solid var(--primary, #2563eb);
+    border-radius: 10px;
+  }
+  .share-drawer.open { display: block; }
+  .share-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .share-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .share-group {
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .share-group-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--muted-foreground, #64748b);
+    margin-bottom: 6px;
+  }
+  .share-opt {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    margin-bottom: 5px;
+    cursor: pointer;
+  }
+  .share-url-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .share-url-input {
+    flex: 1 1 260px;
+    padding: 8px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: 8px;
+    background: var(--muted, #f1f5f9);
+    color: var(--foreground, #0f172a);
+  }
+  .share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .share-toast {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #15803d;
+    margin-left: 6px;
+  }
+  .view-banner {
+    display: none;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(37, 99, 235, 0.1);
+    color: #1d4ed8;
+    border: 1px solid rgba(37, 99, 235, 0.25);
+  }
+  .view-banner.show { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  @media print {
+    .nav-tabs, .hero-actions, .share-drawer, .copy-btn, .view-banner { display: none !important; }
+    .panel, .ai-pane { display: block !important; page-break-inside: avoid; }
+  }
+
 </style>
 </head>
 <body>
@@ -477,10 +583,54 @@
         <span class="badge b-blue">Gemini 4 Neon</span>
         <span class="badge b-red">1부 망분리 + 2부 케이스타의원 EMR 통합본</span>
       </div>
-      <button class="mode-btn" id="toggleAllBtn" onclick="toggleAllMode()">전체 펼쳐보기 / 인쇄용</button>
+      <div class="hero-actions">
+        <button class="share-btn" id="shareToggleBtn" onclick="toggleShareDrawer()">🔗 공유 설정</button>
+        <button class="mode-btn" id="toggleAllBtn" onclick="toggleAllMode()">전체 펼쳐보기</button>
+        <button class="mode-btn" onclick="printReport()">🖨️ 인쇄/PDF</button>
+      </div>
     </div>
     <h1>케이스타타워 · 케이스타의원 네트워크 분리 &amp; EMR 보안 3AI 통합 협의안</h1>
     <p class="hero-sub">2층 얍PC(200석 노하드 PC방 · LG 고정 공인 IP) + 1층 3개 매장(케이약국 포함) + 10층 공용 공유기(케이스타의원 PC 10대·스마트닥터 EMR · 에스퀸 · 지하1층 관리실) 실제 배선 및 6편 독립 보고서 교차 검증 결과 (2026-12-13)</p>
+
+    
+    <div class="view-banner" id="viewBanner">
+      <span id="viewBannerText"></span>
+      <button class="mode-btn" onclick="resetViewMode()">전체 보기 전환</button>
+    </div>
+
+    <div class="share-drawer" id="shareDrawer">
+      <div class="share-title">
+        <span>🔗 카카오톡 · 외부 공유 설정</span>
+        <button class="mode-btn" onclick="toggleShareDrawer()">닫기</button>
+      </div>
+      <div class="share-grid">
+        <div class="share-group">
+          <div class="share-group-label">1. 공유 대상 (맞춤 화면 선택)</div>
+          <label class="share-opt"><input type="radio" name="sharePreset" value="all" checked onchange="updateShareUrl()"> <strong>전체 통합본</strong> (모든 6개 탭)</label>
+          <label class="share-opt"><input type="radio" name="sharePreset" value="seokin" onchange="updateShareUrl()"> <strong>2층 얍PC 공유용</strong> (도식·장비 중심, 내부 설득문구 자동 숨김)</label>
+          <label class="share-opt"><input type="radio" name="sharePreset" value="clinic" onchange="updateShareUrl()"> <strong>케이스타의원 공유용</strong> (병원 EMR·AI보안·체크리스트 중심)</label>
+          <label class="share-opt"><input type="radio" name="sharePreset" value="current" onchange="updateShareUrl()"> <strong>현재 보고 있는 탭</strong>부터 바로 열기</label>
+        </div>
+        <div class="share-group">
+          <div class="share-group-label">2. 보안 · 표시 옵션</div>
+          <label class="share-opt"><input type="checkbox" id="optAnon" onchange="updateShareUrl()"> <strong>상호·실명 익명화</strong> (외부 기사/견적 문의 공유 시 추천)</label>
+          <label class="share-opt"><input type="checkbox" id="optAll" onchange="updateShareUrl()"> <strong>전체 펼쳐보기</strong> 상태로 열기</label>
+          <div style="font-size:11.5px;color:var(--muted-foreground,#64748b);margin-top:6px;">
+            ※ 설정을 바꾸면 아래 공유 링크에 자동 반영됩니다.
+          </div>
+        </div>
+      </div>
+      <div class="share-url-row">
+        <input type="text" class="share-url-input" id="shareUrlBox" readonly onclick="this.select()">
+      </div>
+      <div class="share-actions">
+        <button class="share-btn" onclick="copyShareUrl()">📋 맞춤 링크 복사</button>
+        <button class="share-btn" style="background:#facc15;color:#1e293b;" onclick="copyKakaoMessage()">💬 카톡 공유 문구+링크 복사</button>
+        <button class="mode-btn" onclick="nativeShare()">📱 모바일 바로 공유</button>
+        <button class="mode-btn" onclick="downloadHtml()">⬇️ HTML 파일 저장</button>
+        <span class="share-toast" id="shareToast"></span>
+      </div>
+    </div>
 
     <div class="kpi-grid">
       <div class="kpi danger">
@@ -1337,7 +1487,7 @@
     </div>
 
     <div class="card">
-      <h2>💬 노석인 님과 원만하게 합의하는 설득 스크립트 ("부정하지 않고 업그레이드")</h2>
+      <h2 data-internal-script-head="1">💬 노석인 님과 원만하게 합의하는 설득 스크립트 ("부정하지 않고 업그레이드")</h2>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <span style="font-size:12.5px;color:var(--muted-foreground,#475569);">노석인 님의 현실적 우려를 존중하면서 2단 L3 격리 + 의원·약국 1순위 독립으로 자연스럽게 합의하는 문구입니다.</span>
         <button class="copy-btn" onclick="copyText('seokinScript', this)">문구 복사</button>
@@ -1369,7 +1519,8 @@
           <strong id="chkCountText">0 / 10 완료</strong>
           <div style="font-size:12px;color:var(--muted-foreground,#64748b);">1~4번은 오늘 바로 실행하면 폐업급 사고 확률이 가장 크게 줄어듭니다.</div>
         </div>
-        <div style="width:180px;">
+        <button class="copy-btn" onclick="copyChecklistResult(this)">📋 체크결과 카톡 복사</button>
+        <div style="width:160px;">
           <div class="bar-track"><div class="bar-fill" id="chkBar" style="width:0%;background:#16a34a;"></div></div>
         </div>
       </div>
@@ -1489,6 +1640,217 @@
       setTimeout(function(){ btn.textContent = orig; }, 1600);
     }
   }
+
+  var BASE_SHARE_URL = 'https://kmean-pixel.github.io/kstar-report-7f4e2a/';
+  var currentTabId = 'tab-summary';
+
+  var _origOpenTab = openTab;
+  openTab = function(id, btn) {
+    currentTabId = id;
+    _origOpenTab(id, btn);
+    updateShareUrl();
+  };
+
+  function toggleShareDrawer() {
+    var d = document.getElementById('shareDrawer');
+    d.classList.toggle('open');
+    if (d.classList.contains('open')) updateShareUrl();
+  }
+
+  function getBaseUrl() {
+    if (window.location && window.location.protocol && window.location.protocol.indexOf('http') === 0) {
+      return window.location.origin + window.location.pathname;
+    }
+    return BASE_SHARE_URL;
+  }
+
+  function buildShareUrl() {
+    var presetEl = document.querySelector('input[name="sharePreset"]:checked');
+    var preset = presetEl ? presetEl.value : 'all';
+    var anon = document.getElementById('optAnon') && document.getElementById('optAnon').checked;
+    var showAll = document.getElementById('optAll') && document.getElementById('optAll').checked;
+    var params = [];
+    if (preset === 'seokin') params.push('view=seokin');
+    else if (preset === 'clinic') params.push('view=clinic');
+    else if (preset === 'current' && currentTabId && currentTabId !== 'tab-summary') params.push('tab=' + encodeURIComponent(currentTabId));
+    if (anon) params.push('anon=1');
+    if (showAll) params.push('all=1');
+    return getBaseUrl() + (params.length ? '?' + params.join('&') : '');
+  }
+
+  function updateShareUrl() {
+    var box = document.getElementById('shareUrlBox');
+    if (box) box.value = buildShareUrl();
+  }
+
+  function showShareToast(msg) {
+    var el = document.getElementById('shareToast');
+    if (!el) return;
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2400);
+  }
+
+  function doCopyString(str, toastMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).then(function(){ showShareToast(toastMsg); }).catch(function(){ fallbackCopy(str, toastMsg); });
+    } else {
+      fallbackCopy(str, toastMsg);
+    }
+  }
+
+  function fallbackCopy(str, toastMsg) {
+    var ta = document.createElement('textarea');
+    ta.value = str;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showShareToast(toastMsg); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyShareUrl() {
+    var url = buildShareUrl();
+    doCopyString(url, '✅ 링크 복사 완료! 카톡에 붙여넣으세요.');
+  }
+
+  function copyKakaoMessage() {
+    var presetEl = document.querySelector('input[name="sharePreset"]:checked');
+    var preset = presetEl ? presetEl.value : 'all';
+    var url = buildShareUrl();
+    var msg = '';
+    if (preset === 'seokin') {
+      msg = '[네트워크 망 분리 3AI 공동 검토안]\n2층 얍PC 본선 무영향(방화벽 바깥 유지) + 2층/10층 2단 격리 도식 및 장비 비교 정리본입니다.\n\n▶ 바로 보기: ' + url;
+    } else if (preset === 'clinic') {
+      msg = '[케이스타의원 EMR·랜섬웨어 보안 3AI 검토안]\n스마트닥터 서버·외장하드 백업·단독 오피스넷·AI 관제 4종 및 오늘 실행 체크리스트입니다.\n\n▶ 바로 보기: ' + url;
+    } else {
+      msg = '[케이스타타워 · 케이스타의원 3AI 보안 통합 협의안]\nGPT-6.3-Astra · Claude Opus 5.5 · Gemini 4 Neon 3개 AI 심층 조사 결과와 구조 도식입니다.\n\n▶ 바로 보기: ' + url;
+    }
+    doCopyString(msg, '✅ 카톡 공유 문구+링크 복사 완료!');
+  }
+
+  function nativeShare() {
+    var url = buildShareUrl();
+    if (navigator.share) {
+      navigator.share({
+        title: document.title,
+        text: '3AI 네트워크·EMR 보안 통합 협의안',
+        url: url
+      }).catch(function(){});
+    } else {
+      copyShareUrl();
+    }
+  }
+
+  function downloadHtml() {
+    var docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    var blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'kstar-3ai-consensus-report.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    showShareToast('✅ HTML 파일 저장 완료!');
+  }
+
+  function printReport() {
+    window.print();
+  }
+
+  function copyChecklistResult(btn) {
+    var items = document.querySelectorAll('.chk-item');
+    var lines = ['[케이스타타워 · 케이스타의원 긴급 보안 점검 현황]'];
+    var done = 0;
+    items.forEach(function(el, idx){
+      var cb = el.querySelector('input[type="checkbox"]');
+      var txt = el.querySelector('.chk-text').innerText.trim();
+      if (cb.checked) done++;
+      lines.push((cb.checked ? '✅ ' : '⬜ ') + (idx + 1) + '. ' + txt);
+    });
+    lines.push('\n진행률: ' + done + ' / ' + items.length + ' 완료');
+    var out = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out).then(function(){
+        var orig = btn.textContent;
+        btn.textContent = '복사 완료!';
+        setTimeout(function(){ btn.textContent = orig; }, 1600);
+      });
+    } else {
+      fallbackCopy(out, '복사 완료!');
+    }
+  }
+
+  function applyAnonymize() {
+    var map = [
+      ['케이스타타워', 'A상가건물'],
+      ['케이스타의원', '10층 의원'],
+      ['케이약국', '1층 약국'],
+      ['곤트란쉐리에', '1층 카페'],
+      ['초에헤어', '1층 미용실'],
+      ['에스퀸', '11층 사업장'],
+      ['노석인', '2층 담당자'],
+      ['석인안', '2층 원안'],
+      ['석인 님', '2층 담당자님'],
+      ['얍PC', '2층 PC방']
+    ];
+    var walker = document.createTreeWalker(document.getElementById('appRoot'), NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [];
+    var n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function(node){
+      var v = node.nodeValue;
+      for (var i = 0; i < map.length; i++) {
+        if (v.indexOf(map[i][0]) !== -1) v = v.split(map[i][0]).join(map[i][1]);
+      }
+      if (v !== node.nodeValue) node.nodeValue = v;
+    });
+  }
+
+  function resetViewMode() {
+    window.location.href = getBaseUrl();
+  }
+
+  (function initFromQuery() {
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var view = sp.get('view');
+      var tab = sp.get('tab');
+      var anon = sp.get('anon');
+      var all = sp.get('all');
+      var banner = document.getElementById('viewBanner');
+      var bannerText = document.getElementById('viewBannerText');
+      var notes = [];
+
+      if (view === 'seokin') {
+        var h = document.querySelector('[data-internal-script-head="1"]');
+        if (h && h.closest('.card')) h.closest('.card').style.display = 'none';
+        var btn = document.querySelector('.tab-btn[onclick*="tab-diagrams"]');
+        openTab('tab-diagrams', btn);
+        notes.push('2층 공유용 보기 (내부 협상 문구 숨김)');
+      } else if (view === 'clinic') {
+        var cbtn = document.querySelector('.tab-btn[onclick*="tab-hospital"]');
+        openTab('tab-hospital', cbtn);
+        notes.push('의원 보안 집중 보기');
+      } else if (tab && document.getElementById(tab)) {
+        var tbtn = document.querySelector('.tab-btn[onclick*="' + tab + '"]');
+        openTab(tab, tbtn);
+      }
+
+      if (anon === '1') {
+        applyAnonymize();
+        notes.push('익명화(마스킹) 모드 적용됨');
+      }
+      if (all === '1') {
+        toggleAllMode();
+      }
+      if (notes.length && banner && bannerText) {
+        bannerText.textContent = '공유 맞춤 보기: ' + notes.join(' · ');
+        banner.classList.add('show');
+      }
+      updateShareUrl();
+    } catch (e) {}
+  })();
+
 </script>
 </body>
 </html>
